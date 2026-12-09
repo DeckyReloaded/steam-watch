@@ -1,0 +1,183 @@
+import binascii
+import hashlib
+import io
+import json
+import lzma
+import struct
+import sys
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import watch  # noqa: E402
+
+NEEDLES = [
+    {"id": "both", "feature": "F", "builds": ["webpack", "esm"], "text": "QuickAccessMenuBrowserView"},
+    {"id": "esm-only", "feature": "F", "builds": ["esm"], "regex": r"routePath:[\w$]+\.match"},
+    {"id": "webpack-only", "feature": "F", "builds": ["webpack"], "text": "router-backstack"},
+]
+
+
+def make_vz(raw: bytes) -> bytes:
+    lc, lp, pb, dict_size = 3, 0, 2, 1 << 20
+    filters = [{"id": lzma.FILTER_LZMA1, "dict_size": dict_size, "lc": lc, "lp": lp, "pb": pb}]
+    body = lzma.compress(raw, format=lzma.FORMAT_RAW, filters=filters)
+    props = bytes([(pb * 5 + lp) * 9 + lc]) + struct.pack("<I", dict_size)
+    return b"VZa" + b"\0" * 4 + props + body + struct.pack("<II", binascii.crc32(raw), len(raw)) + b"zv"
+
+
+def make_ui(esm: bool, extra: str = "") -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf:
+        index = '<script type="module" src="x.js"></script>' if esm else "<script src='sp.js'></script>"
+        zf.writestr("steamui/index.html", index)
+        body = "QuickAccessMenuBrowserView;" + ("routePath:e.match?.path" if esm else "webpackChunksteamui;router-backstack")
+        zf.writestr("steamui/main.js", body + extra)
+        zf.writestr("steamui/image.png", b"\x89PNG")
+    return buf.getvalue()
+
+
+def manifest(file: str, sha: str, vz: bool, version: str = "100") -> bytes:
+    pkg = f'"zipvz" "{file}" "sha2vz" "{sha}"' if vz else f'"file" "{file}" "sha2" "{sha}"'
+    return f'"steamrt64" {{ "version" "{version}" "steamui_websrc_all" {{ {pkg} }} }}'.encode()
+
+
+class FakeCdn:
+    def __init__(self, package: bytes, vz: bool, file: str = "steamui_websrc_all.zip.abc", sha: str | None = None):
+        self.files = {"pkg": package}
+        self.manifest = manifest(file, sha or hashlib.sha256(package).hexdigest(), vz)
+        self.file = file
+        self.downloads = 0
+
+    def __call__(self, url: str) -> bytes:
+        if url.endswith(self.file):
+            self.downloads += 1
+            return self.files["pkg"]
+        return self.manifest
+
+
+class ParseVdf(unittest.TestCase):
+    def test_nested(self):
+        d = watch.parse_vdf('"a" { "b" "1" "c" { "d" "x y" } }')
+        self.assertEqual(d, {"a": {"b": "1", "c": {"d": "x y"}}})
+
+    def test_unbalanced(self):
+        with self.assertRaises(ValueError):
+            watch.parse_vdf('"a" { "b" "1"')
+        with self.assertRaises(ValueError):
+            watch.parse_vdf('"a" "1" }')
+
+    def test_package_info(self):
+        vz = watch.package_info(watch.parse_vdf(manifest("f.vz", "AB", True).decode()))
+        self.assertEqual(vz, {"version": "100", "file": "f.vz", "sha256": "AB", "vz": True})
+        plain = watch.package_info(watch.parse_vdf(manifest("f.zip", "CD", False).decode()))
+        self.assertFalse(plain["vz"])
+        with self.assertRaises(ValueError):
+            watch.package_info({"steamrt64": {"version": "1"}})
+
+
+class DecodeVz(unittest.TestCase):
+    def test_roundtrip(self):
+        raw = b"steamui " * 5000
+        self.assertEqual(watch.decode_vz(make_vz(raw)), raw)
+
+    def test_bad_crc(self):
+        data = bytearray(make_vz(b"hello world"))
+        data[-10] ^= 0xFF
+        with self.assertRaises(ValueError):
+            watch.decode_vz(bytes(data))
+
+    def test_not_vz(self):
+        with self.assertRaises(ValueError):
+            watch.decode_vz(b"PK\x03\x04" + b"\0" * 30)
+
+
+class Needles(unittest.TestCase):
+    def test_build_detection(self):
+        self.assertEqual(watch.ui_build(watch.read_ui(make_ui(esm=True))), "esm")
+        self.assertEqual(watch.ui_build(watch.read_ui(make_ui(esm=False))), "webpack")
+        with self.assertRaises(ValueError):
+            watch.ui_build({"steamui/index.html": "<html>"})
+
+    def test_only_needles_for_the_build(self):
+        files = watch.read_ui(make_ui(esm=True))
+        self.assertNotIn("steamui/image.png", files)
+        results = {r["id"]: r for r in watch.check_needles(files, NEEDLES, "esm")}
+        self.assertEqual(set(results), {"both", "esm-only"})
+        self.assertTrue(all(r["found"] for r in results.values()))
+        self.assertEqual(results["esm-only"]["file"], "steamui/main.js")
+
+    def test_missing(self):
+        files = {"steamui/main.js": "nothing here"}
+        results = watch.check_needles(files, NEEDLES, "webpack")
+        self.assertEqual([r["found"] for r in results], [False, False])
+
+
+class CheckChannel(unittest.TestCase):
+    def test_vz_package_then_unchanged(self):
+        cdn = FakeCdn(make_vz(make_ui(esm=True)), vz=True)
+        result = watch.check_channel("beta", NEEDLES, None, fetcher=cdn)
+        self.assertEqual(result["build"], "esm")
+        self.assertTrue(all(n["found"] for n in result["needles"]))
+        self.assertIsNone(watch.check_channel("beta", NEEDLES, result, fetcher=cdn))
+        self.assertEqual(cdn.downloads, 1)
+
+    def test_rechecks_when_needles_change(self):
+        cdn = FakeCdn(make_ui(esm=False), vz=False)
+        result = watch.check_channel("stable", NEEDLES, None, fetcher=cdn)
+        more = NEEDLES + [{"id": "new", "feature": "F", "builds": ["webpack"], "text": "gone"}]
+        again = watch.check_channel("stable", more, result, fetcher=cdn)
+        self.assertFalse(again["needles"][-1]["found"])
+
+    def test_checksum_mismatch(self):
+        cdn = FakeCdn(make_ui(esm=False), vz=False, sha="0" * 64)
+        with self.assertRaises(ValueError):
+            watch.check_channel("stable", NEEDLES, None, fetcher=cdn)
+
+
+class Report(unittest.TestCase):
+    def result(self, build: str, found: bool = True) -> dict:
+        return {"version": "2", "build": build, "needles": [{"id": "a", "feature": "F", "found": found, "file": "x"}]}
+
+    def test_ok(self):
+        text, attention = watch.report("stable", self.result("webpack"), {"version": "1", "build": "webpack"})
+        self.assertFalse(attention)
+        self.assertIn("found in x", text)
+
+    def test_missing_or_build_change_needs_attention(self):
+        self.assertTrue(watch.report("beta", self.result("esm", found=False), None)[1])
+        text, attention = watch.report("stable", self.result("esm"), {"version": "1", "build": "webpack"})
+        self.assertTrue(attention)
+        self.assertIn("changed from webpack to esm", text)
+
+
+class Main(unittest.TestCase):
+    def test_exit_codes_and_state(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            needles = Path(tmp, "needles.json")
+            needles.write_text(json.dumps({"needles": NEEDLES}))
+            state, rep = Path(tmp, "state.json"), Path(tmp, "report.md")
+            args = ["--state", str(state), "--needles", str(needles), "--report", str(rep)]
+            good = FakeCdn(make_ui(esm=False), vz=False)
+            with mock.patch.object(watch, "fetch", good):
+                self.assertEqual(watch.main(args + ["--channels", "stable"]), 0)
+            self.assertEqual(json.loads(state.read_text())["stable"]["build"], "webpack")
+            # the next stable build switches to ES modules: attention
+            esm = FakeCdn(make_ui(esm=True), vz=False, file="steamui_websrc_all.zip.def")
+            with mock.patch.object(watch, "fetch", esm):
+                self.assertEqual(watch.main(args + ["--channels", "stable"]), 1)
+            self.assertIn("changed from webpack to esm", rep.read_text())
+
+            def broken(url):
+                raise OSError("offline")
+
+            with mock.patch.object(watch, "fetch", broken):
+                self.assertEqual(watch.main(args + ["--channels", "stable"]), 2)
+            self.assertEqual(json.loads(state.read_text())["stable"]["build"], "esm")
+
+
+if __name__ == "__main__":
+    unittest.main()

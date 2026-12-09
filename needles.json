@@ -1,0 +1,101 @@
+{
+  "about": "What DeckyReloaded looks up in Steam's UI, as text or a regular expression to find in the steamui JavaScript and CSS. builds: webpack (stable today) and/or esm (Vite ES modules, beta today). Keep in step with findInSteam calls in decky-reloaded/frontend.",
+  "needles": [
+    {
+      "id": "webpack-chunks",
+      "feature": "Module system (webpack)",
+      "builds": ["webpack"],
+      "text": "webpackChunksteamui"
+    },
+    {
+      "id": "esm-module-deps",
+      "feature": "Module system (ES modules dependency list)",
+      "builds": ["esm"],
+      "text": "__vite__mapDeps"
+    },
+    {
+      "id": "react",
+      "feature": "React globals",
+      "builds": ["webpack", "esm"],
+      "text": "useLayoutEffect"
+    },
+    {
+      "id": "route",
+      "feature": "Route component (plugin pages)",
+      "builds": ["webpack", "esm"],
+      "regex": "routePath:[\\w$]+\\.match\\?\\.path."
+    },
+    {
+      "id": "router-backstack",
+      "feature": "Router stack module (plugin pages)",
+      "builds": ["webpack"],
+      "text": "router-backstack"
+    },
+    {
+      "id": "toast-renderer-webpack",
+      "feature": "Toast renderer (notifications)",
+      "builds": ["webpack"],
+      "text": "controller:\"notification\",method:"
+    },
+    {
+      "id": "toast-renderer-esm",
+      "feature": "Toast renderer (notifications)",
+      "builds": ["esm"],
+      "text": "controller:`notification`,method:"
+    },
+    {
+      "id": "toast-popup-class",
+      "feature": "Toast look (popup classes)",
+      "builds": ["esm"],
+      "text": "kg8VJS07NZk-"
+    },
+    {
+      "id": "toast-template-class",
+      "feature": "Toast look (template classes)",
+      "builds": ["webpack"],
+      "text": "ShortTemplate"
+    },
+    {
+      "id": "quick-access-menu",
+      "feature": "Quick Access tab",
+      "builds": ["webpack", "esm"],
+      "text": "QuickAccessMenuBrowserView"
+    },
+    {
+      "id": "vr-bar-button",
+      "feature": "VR dashboard button",
+      "builds": ["esm"],
+      "text": "VRDashboardBarSmallButtonActive"
+    },
+    {
+      "id": "vr-bar",
+      "feature": "VR dashboard button",
+      "builds": ["esm"],
+      "text": "vrLocation==`dashboard-bar`"
+    },
+    {
+      "id": "error-store-webpack",
+      "feature": "Crash screen and crash guard",
+      "builds": ["webpack"],
+      "regex": "\\(\\)=>\\([\\w$]+\\|\\|(?:[\\w$]+\\(|\\([\\w$]+=)new [\\w$]+\\),[\\w$]+\\)"
+    },
+    {
+      "id": "error-store-esm",
+      "feature": "Crash screen and crash guard",
+      "builds": ["esm"],
+      "text": "()=>(store||=new CErrorReportingStore,store)"
+    },
+    {
+      "id": "error-boundary",
+      "feature": "Crash screen and crash guard",
+      "builds": ["webpack", "esm"],
+      "text": "lastErrorKey"
+    },
+    {
+      "id": "store-tab-count",
+      "feature": "Store tab counter",
+      "builds": ["webpack", "esm"],
+      "text": "TabCount"
+    }
+  ]
+}

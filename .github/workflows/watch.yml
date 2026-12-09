@@ -1,0 +1,67 @@
+name: Watch Steam UI
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Test
+        run: python -W error -m unittest discover -s tests
+      - name: Check both channels
+        id: watch
+        run: |
+          git show origin/state:state.json > "$RUNNER_TEMP/state.json" 2>/dev/null || echo '{}' > "$RUNNER_TEMP/state.json"
+          set +e
+          python watch.py --state "$RUNNER_TEMP/state.json" --report "$RUNNER_TEMP/report.md"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Open an issue
+        if: steps.watch.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          [ -f "$RUNNER_TEMP/report.md" ] || exit 0
+          title="Steam UI: $(grep '^## ' "$RUNNER_TEMP/report.md" | sed 's/^## //' | paste -sd ';' - | sed 's/;/; /g')"
+          if [ -z "$(gh issue list --state all --search "in:title \"$title\"" --json number -q '.[].number')" ]; then
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/report.md"
+          fi
+      - name: Save state to branch state
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          out="$RUNNER_TEMP/state"
+          mkdir "$out" && cp "$RUNNER_TEMP/state.json" "$out/" && cd "$out"
+          git init -q -b state
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json
+          git commit -q -m "Update state.json"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $auth" push -f "https://github.com/$GITHUB_REPOSITORY.git" state
+      - name: Fail on a check error
+        if: steps.watch.outputs.code == '2'
+        run: exit 1
