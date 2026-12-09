@@ -133,6 +133,70 @@ def check_needles(files: dict[str, str], needles: list[dict], build: str) -> lis
     return results
 
 
+LOOKUP_FINDS = {"var", "export", "moduleByExport", "scopeByVar", "module"}
+LOOKUP_SOURCES = {"fn", "type", "render", "value"}
+BUILDS = ["webpack", "esm"]
+
+
+def _matcher_problem(m, where: str) -> str | None:
+    if not isinstance(m, dict):
+        return f"{where}: not an object"
+    if "keys" in m:
+        ok = isinstance(m["keys"], list) and m["keys"] and all(isinstance(k, str) and k for k in m["keys"])
+        return None if ok else f"{where}: bad keys"
+    if m.get("of") not in LOOKUP_SOURCES:
+        return f"{where}: unknown of"
+    tests = [k for k in ("includes", "regex", "equals") if k in m]
+    if len(tests) != 1 or not isinstance(m[tests[0]], str) or not m[tests[0]]:
+        return f"{where}: needs exactly one of includes, regex, equals"
+    if "regex" in m:
+        try:
+            re.compile(m["regex"])
+        except re.error:
+            return f"{where}: bad regex"
+    return None
+
+
+def lookups_problems(data) -> list[str]:
+    """The same rules the loader applies (steam-lookups.ts); the loader drops ways that break them."""
+    if not isinstance(data, dict) or data.get("format") != 1 or not isinstance(data.get("lookups"), dict):
+        return ["not a format 1 lookups file"]
+    problems = []
+    for lookup_id, ways in data["lookups"].items():
+        if not isinstance(ways, list):
+            problems.append(f"{lookup_id}: not a list")
+            continue
+        for i, w in enumerate(ways):
+            where = f"{lookup_id}[{i}]"
+            if not isinstance(w, dict) or w.get("find") not in LOOKUP_FINDS:
+                problems.append(f"{where}: unknown find")
+                continue
+            if "builds" in w and not (isinstance(w["builds"], list) and set(w["builds"]) <= set(BUILDS)):
+                problems.append(f"{where}: bad builds")
+            for key in ("match", "pick"):
+                if key in w or key == "match":
+                    problem = _matcher_problem(w.get(key), f"{where}.{key}")
+                    if problem:
+                        problems.append(problem)
+    return problems
+
+
+def needles_from_lookups(data) -> list[dict]:
+    """Every text and pattern in lookups.json as a needle, so the watcher checks the data ways too."""
+    needles = []
+    for lookup_id, ways in data.get("lookups", {}).items():
+        for i, w in enumerate(ways):
+            for key in ("match", "pick"):
+                m = w.get(key) or {}
+                for test in ("includes", "equals", "regex"):
+                    if test in m:
+                        needle = {"id": f"{lookup_id}[{i}].{key}", "feature": "lookups.json",
+                                  "builds": w.get("builds", BUILDS)}
+                        needle["regex" if test == "regex" else "text"] = m[test]
+                        needles.append(needle)
+    return needles
+
+
 def needles_id(needles: list[dict]) -> str:
     return hashlib.sha256(json.dumps(needles, sort_keys=True).encode()).hexdigest()[:16]
 
@@ -177,6 +241,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--state", default="state.json")
     ap.add_argument("--needles", default=str(Path(__file__).with_name("needles.json")))
+    ap.add_argument("--lookups", default=str(Path(__file__).with_name("lookups.json")))
     ap.add_argument("--report", default="report.md")
     ap.add_argument("--channels", default=",".join(CHANNELS))
     args = ap.parse_args(argv)
@@ -185,6 +250,17 @@ def main(argv: list[str] | None = None) -> int:
     state_path = Path(args.state)
     state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
     sections, attention, failed = [], False, False
+    lookups_path = Path(args.lookups)
+    if lookups_path.exists():
+        lookups = json.loads(lookups_path.read_text(encoding="utf-8"))
+        problems = lookups_problems(lookups)
+        if problems:
+            print("lookups.json: " + "; ".join(problems), file=sys.stderr)
+            listed = "\n".join(f"- {p}" for p in problems)
+            sections.append(f"## lookups.json\n\nThe loader drops these ways:\n\n{listed}\n")
+            failed = True
+        else:
+            needles = needles + needles_from_lookups(lookups)
     for channel in args.channels.split(","):
         try:
             result = check_channel(channel, needles, state.get(channel), fetcher=fetch)

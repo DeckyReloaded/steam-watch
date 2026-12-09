@@ -154,13 +154,65 @@ class Report(unittest.TestCase):
         self.assertIn("changed from webpack to esm", text)
 
 
+class Lookups(unittest.TestCase):
+    GOOD = {
+        "format": 1,
+        "lookups": {
+            "toast-renderer": [
+                {"find": "var", "match": {"of": "fn", "includes": "controller:`notification`"}, "builds": ["esm"]}
+            ],
+            "route": [
+                {
+                    "find": "moduleByExport",
+                    "match": {"of": "value", "equals": "router-backstack"},
+                    "pick": {"of": "fn", "regex": r"routePath:[\w$]+"},
+                }
+            ],
+            "store-tab-count": [{"find": "module", "match": {"keys": ["TabCount"]}, "get": "TabCount"}],
+        },
+    }
+
+    def test_repo_file_is_valid(self):
+        data = json.loads(Path(watch.__file__).with_name("lookups.json").read_text(encoding="utf-8"))
+        self.assertEqual(watch.lookups_problems(data), [])
+
+    def test_good(self):
+        self.assertEqual(watch.lookups_problems(self.GOOD), [])
+
+    def test_bad(self):
+        bad = {
+            "format": 1,
+            "lookups": {
+                "a": [
+                    {"find": "eval", "match": {"of": "fn", "includes": "x"}},
+                    {"find": "var", "match": {"of": "fn", "includes": "x", "regex": "y"}},
+                    {"find": "var", "match": {"of": "fn", "regex": "("}},
+                    {"find": "var", "match": {"of": "fn", "includes": "x"}, "builds": ["x86"]},
+                    {"find": "var"},
+                ],
+                "b": "nope",
+            },
+        }
+        self.assertEqual(len(watch.lookups_problems(bad)), 6)
+        self.assertEqual(watch.lookups_problems({"format": 2}), ["not a format 1 lookups file"])
+
+    def test_needles_from_ways(self):
+        needles = {n["id"]: n for n in watch.needles_from_lookups(self.GOOD)}
+        self.assertEqual(set(needles), {"toast-renderer[0].match", "route[0].match", "route[0].pick"})
+        self.assertEqual(needles["toast-renderer[0].match"]["builds"], ["esm"])
+        self.assertEqual(needles["route[0].match"]["text"], "router-backstack")
+        self.assertIn("regex", needles["route[0].pick"])
+
+
 class Main(unittest.TestCase):
     def test_exit_codes_and_state(self):
         with tempfile.TemporaryDirectory() as tmp:
             needles = Path(tmp, "needles.json")
             needles.write_text(json.dumps({"needles": NEEDLES}))
             state, rep = Path(tmp, "state.json"), Path(tmp, "report.md")
-            args = ["--state", str(state), "--needles", str(needles), "--report", str(rep)]
+            lookups = Path(tmp, "lookups.json")
+            lookups.write_text(json.dumps({"format": 1, "lookups": {}}))
+            args = ["--state", str(state), "--needles", str(needles), "--lookups", str(lookups), "--report", str(rep)]
             good = FakeCdn(make_ui(esm=False), vz=False)
             with mock.patch.object(watch, "fetch", good):
                 self.assertEqual(watch.main(args + ["--channels", "stable"]), 0)
@@ -177,6 +229,11 @@ class Main(unittest.TestCase):
             with mock.patch.object(watch, "fetch", broken):
                 self.assertEqual(watch.main(args + ["--channels", "stable"]), 2)
             self.assertEqual(json.loads(state.read_text())["stable"]["build"], "esm")
+            # a broken lookups.json is reported and fails the run
+            lookups.write_text(json.dumps({"format": 1, "lookups": {"a": [{"find": "eval"}]}}))
+            with mock.patch.object(watch, "fetch", esm):
+                self.assertEqual(watch.main(args + ["--channels", "stable"]), 2)
+            self.assertIn("The loader drops these ways", rep.read_text())
 
 
 if __name__ == "__main__":
