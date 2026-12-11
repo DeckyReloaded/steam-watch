@@ -15,6 +15,15 @@ channel is kept on branch `state`:
 A lookup found in the source does not prove it works at runtime (the loader runs it on live modules), but a missing
 one almost always means a broken feature.
 
+For every lookup it finds, the watcher keeps the text around it. When a later Steam build lacks the lookup,
+[repair.py](repair.py) looks for the place most like that text and carries the old match over to it. The issue lists
+the guess, or says there is none. For lookups that say how the loader uses them (`lookup` in `needles.json`), the
+guess also becomes a new way in [lookups.json](lookups.json) on a branch `repair/steam-…`, with a draft pull request.
+It is never merged by itself: each way is tried on a device first. Draft pull requests need "Allow GitHub Actions to
+create and approve pull requests" in the repository's settings; without it the issue still has the guess.
+In trials (stable on webpack against beta on ES modules, and changes made up in the beta), it found every text that
+had only changed form and made no guess for texts that were really gone.
+
 The same workflow watches Decky Loader, `decky-frontend-lib` and the npm packages `@decky/ui` and `@decky/api`
 ([upstream.py](upstream.py)): new commits on the default branch, new and moved branches, new tags, new or updated open
 pull requests, new versions. When anything is new it opens an issue to review; what DeckyReloaded takes and why is

@@ -24,6 +24,8 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+import repair
+
 CDN = "https://client-update.steamstatic.com/"
 CHANNELS = {"stable": "steamdeck_stable", "beta": "steamdeck_publicbeta"}
 PLATFORM = "steamrt64"
@@ -212,12 +214,22 @@ def check_channel(channel: str, needles: list[dict], seen: dict | None, fetcher=
         raise ValueError(f"{info['file']}: SHA-256 does not match the manifest")
     files = read_ui(decode_vz(data) if info["vz"] else data)
     build = ui_build(files)
+    results = check_needles(files, needles, build)
+    by_id = {n["id"]: n for n in needles}
+    before = {n["id"]: n.get("context") for n in (seen or {}).get("needles", [])}
+    for r in results:
+        if r["found"]:
+            r["context"] = repair.context(files, by_id[r["id"]])
+        elif before.get(r["id"]):
+            # kept for the next run too; the guess is only a draft to try on a device
+            r["context"] = before[r["id"]]
+            r["proposal"] = repair.propose(before[r["id"]], files)
     return {
         "version": info["version"],
         "file": info["file"],
         "build": build,
         "needles_id": needles_id(needles),
-        "needles": check_needles(files, needles, build),
+        "needles": results,
     }
 
 
@@ -234,6 +246,16 @@ def report(channel: str, result: dict, previous: dict | None) -> tuple[str, bool
     for n in result["needles"]:
         lines.append(f"| `{n['id']}` | {n['feature']} | {'found in ' + n['file'] if n['found'] else '**missing**'} |")
     lines.append("")
+    for n in result["needles"]:
+        if n["found"] or "context" not in n:
+            continue
+        p = n.get("proposal")
+        if p:
+            lines.append(f"Proposed for `{n['id']}`: `{p['text']}` in {p['file']} (likeness {p['likeness']}, found {p['found']} times; "
+                         f"was `{n['context']['match']}`). A draft: try it on a device.")
+        else:
+            lines.append(f"No good guess for `{n['id']}` (was `{n['context']['match']}`).")
+    lines.append("")
     return "\n".join(lines), bool(missing) or build_changed
 
 
@@ -244,12 +266,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--lookups", default=str(Path(__file__).with_name("lookups.json")))
     ap.add_argument("--report", default="report.md")
     ap.add_argument("--channels", default=",".join(CHANNELS))
+    ap.add_argument("--proposals", default="proposals.json", help="where to write new ways for lookups.json, if any")
     args = ap.parse_args(argv)
 
     needles = json.loads(Path(args.needles).read_text(encoding="utf-8"))["needles"]
     state_path = Path(args.state)
     state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
     sections, attention, failed = [], False, False
+    proposals = []
     lookups_path = Path(args.lookups)
     if lookups_path.exists():
         lookups = json.loads(lookups_path.read_text(encoding="utf-8"))
@@ -275,6 +299,7 @@ def main(argv: list[str] | None = None) -> int:
         text, needs = report(channel, result, state.get(channel))
         sections.append(text)
         attention |= needs
+        proposals += repair.ways(result, needles, channel)
         state[channel] = result
         missing = sum(not n["found"] for n in result["needles"])
         print(f"{channel}: {result['version']} {result['build']}, {missing} missing")
@@ -282,6 +307,8 @@ def main(argv: list[str] | None = None) -> int:
     state_path.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
     if sections:
         Path(args.report).write_text("\n".join(sections), encoding="utf-8")
+    if proposals:
+        Path(args.proposals).write_text(json.dumps(proposals, indent=2) + "\n", encoding="utf-8")
     return 2 if failed else 1 if attention else 0
 
 

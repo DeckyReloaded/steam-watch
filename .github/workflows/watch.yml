@@ -20,6 +20,7 @@ jobs:
     permissions:
       contents: write
       issues: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -35,8 +36,26 @@ jobs:
         run: |
           git show origin/state:state.json > "$RUNNER_TEMP/state.json" 2>/dev/null || echo '{}' > "$RUNNER_TEMP/state.json"
           set +e
-          python watch.py --state "$RUNNER_TEMP/state.json" --report "$RUNNER_TEMP/report.md"
+          python watch.py --state "$RUNNER_TEMP/state.json" --report "$RUNNER_TEMP/report.md" --proposals "$RUNNER_TEMP/proposals.json"
           echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Draft a pull request with the proposed lookups
+        if: github.ref == 'refs/heads/main' && hashFiles('lookups.json') != ''
+        continue-on-error: true  # the issue and the saved state matter more than the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          [ -f "$RUNNER_TEMP/proposals.json" ] || exit 0
+          python repair.py apply "$RUNNER_TEMP/proposals.json" lookups.json "$RUNNER_TEMP/body.md" || exit 0
+          branch="repair/steam-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -q -am "fix: new ways in lookups.json for the Steam UI change"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $auth" push "https://github.com/$GITHUB_REPOSITORY.git" "$branch"
+          gh pr create --draft --head "$branch" --title "Steam UI: proposed lookups ($(date -u +%F))" --body-file "$RUNNER_TEMP/body.md"
+          git switch -q main
       - name: Open an issue
         if: steps.watch.outputs.code != '0'
         env:
