@@ -110,6 +110,40 @@
       }
     },
     {
+      "id": "quick-access-embedded",
+      "feature": "Quick Access tab",
+      "builds": [
+        "webpack",
+        "esm"
+      ],
+      "text": "QuickAccessMenuEmbedded"
+    },
+    {
+      "id": "focus-nav-controller",
+      "feature": "Plugin loading (findSP) and crash guard",
+      "builds": [
+        "webpack",
+        "esm"
+      ],
+      "text": "FocusNavController"
+    },
+    {
+      "id": "panel-section-row-class",
+      "feature": "@decky/ui 5 class table (PanelSectionRow)",
+      "builds": [
+        "esm"
+      ],
+      "text": "_9JrFoR36S-s-"
+    },
+    {
+      "id": "dialog-field-class",
+      "feature": "@decky/ui 5 class table (gamepadDialogClasses.Field)",
+      "builds": [
+        "esm"
+      ],
+      "text": "kwxrGJQL5-4-"
+    },
+    {
       "id": "vr-bar-button",
       "feature": "VR dashboard button",
       "builds": [

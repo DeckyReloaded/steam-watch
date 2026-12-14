@@ -2,7 +2,8 @@
 
 For each channel: read Valve's client manifest, and if the steamui package changed since the last run, download it,
 verify its SHA-256, unpack it and look for every needle in needles.json in the UI's JavaScript and CSS. The result
-goes to the state file; a report is written for every channel that changed.
+goes to the state file; a report is written for every channel that changed. A new web helper (CEF) package is
+reported too, for a check on a device: no needle can see what changes inside it.
 
 Usage: python watch.py [--state state.json] [--needles needles.json] [--report report.md] [--channels stable,beta]
 Standard library only. Exit code: 0 ok, 1 a lookup is missing or the UI build changed type, 2 an error.
@@ -30,6 +31,8 @@ CDN = "https://client-update.steamstatic.com/"
 CHANNELS = {"stable": "steamdeck_stable", "beta": "steamdeck_publicbeta"}
 PLATFORM = "steamrt64"
 PACKAGE = "steamui_websrc_all"
+# Steam's web helper (CEF); a new one can change network, CSP and DevTools behaviour the loader relies on
+WEBHELPER = "webkit_steamrt_steamrt64"
 TIMEOUT = 60
 MAX_PACKAGE_BYTES = 200 * 1024 * 1024
 TEXT_SUFFIXES = (".js", ".css", ".html")
@@ -73,14 +76,18 @@ def parse_vdf(text: str) -> dict:
 
 
 def package_info(manifest: dict) -> dict:
-    """The client version and the steamui package's file name and SHA-256 from a parsed manifest."""
+    """The client version, the steamui package's file name and SHA-256 and the web helper package's file name."""
     body = manifest.get(PLATFORM)
     if not isinstance(body, dict) or PACKAGE not in body:
         raise ValueError(f"manifest has no {PLATFORM}/{PACKAGE}")
     pkg = body[PACKAGE]
+    webhelper = body.get(WEBHELPER)
+    webhelper = webhelper.get("file") if isinstance(webhelper, dict) else None
     if "zipvz" in pkg:
-        return {"version": body["version"], "file": pkg["zipvz"], "sha256": pkg["sha2vz"], "vz": True}
-    return {"version": body["version"], "file": pkg["file"], "sha256": pkg["sha2"], "vz": False}
+        info = {"version": body["version"], "file": pkg["zipvz"], "sha256": pkg["sha2vz"], "vz": True}
+    else:
+        info = {"version": body["version"], "file": pkg["file"], "sha256": pkg["sha2"], "vz": False}
+    return info | {"webhelper": webhelper}
 
 
 def decode_vz(data: bytes) -> bytes:
@@ -207,7 +214,8 @@ def check_channel(channel: str, needles: list[dict], seen: dict | None, fetcher=
     """Check one channel; None when this steamui package was already checked against these needles."""
     manifest = parse_vdf(fetcher(f"{CDN}steam_client_{CHANNELS[channel]}_{PLATFORM}").decode("utf-8"))
     info = package_info(manifest)
-    if seen and seen.get("file") == info["file"] and seen.get("needles_id") == needles_id(needles):
+    if (seen and seen.get("file") == info["file"] and seen.get("needles_id") == needles_id(needles)
+            and seen.get("webhelper") == info["webhelper"]):
         return None
     data = fetcher(CDN + info["file"])
     if hashlib.sha256(data).hexdigest() != info["sha256"].lower():
@@ -227,6 +235,7 @@ def check_channel(channel: str, needles: list[dict], seen: dict | None, fetcher=
     return {
         "version": info["version"],
         "file": info["file"],
+        "webhelper": info["webhelper"],
         "build": build,
         "needles_id": needles_id(needles),
         "needles": results,
@@ -237,9 +246,15 @@ def report(channel: str, result: dict, previous: dict | None) -> tuple[str, bool
     """Markdown report for one channel and whether it needs attention."""
     missing = [n for n in result["needles"] if not n["found"]]
     build_changed = bool(previous) and previous.get("build") != result["build"]
+    # states saved before the web helper was tracked have no entry: no alarm on the first run
+    webhelper_changed = bool(previous) and "webhelper" in previous and previous["webhelper"] != result.get("webhelper")
     lines = [f"## Steam {channel} {result['version']} ({result['build']})", ""]
     if build_changed:
         lines += [f"**The UI build changed from {previous['build']} to {result['build']}.**", ""]
+    if webhelper_changed:
+        lines += [f"**Steam's web helper (CEF) changed** ({WEBHELPER}: `{previous['webhelper']}` -> "
+                  f"`{result.get('webhelper')}`). Check on a device that the panel, plugin loading and "
+                  "the loopback requests still work.", ""]
     if previous:
         lines += [f"Previous: {previous.get('version')} ({previous.get('build')})", ""]
     lines += ["| Lookup | Feature | Result |", "|---|---|---|"]
@@ -256,7 +271,7 @@ def report(channel: str, result: dict, previous: dict | None) -> tuple[str, bool
         else:
             lines.append(f"No good guess for `{n['id']}` (was `{n['context']['match']}`).")
     lines.append("")
-    return "\n".join(lines), bool(missing) or build_changed
+    return "\n".join(lines), bool(missing) or build_changed or webhelper_changed
 
 
 def main(argv: list[str] | None = None) -> int:

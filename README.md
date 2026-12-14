@@ -7,7 +7,9 @@ channels. When the Steam UI package (`steamui_websrc_all`) changes, it downloads
 manifest, unpacks it and looks for every lookup DeckyReloaded makes into Steam's interface
 ([needles.json](needles.json)). It also tells which way the UI is built (webpack or Vite ES modules).
 
-If a lookup is missing or the build type changed, the workflow opens an issue with a report. The last result for each
+If a lookup is missing, the build type changed or Steam's web helper (CEF, package `webkit_steamrt_steamrt64`)
+changed, the workflow opens an issue with a report. A new web helper needs a check on a device: no lookup can see a
+change in its network or DevTools behaviour. The last result for each
 channel is kept on branch `state`:
 
     https://raw.githubusercontent.com/DeckyReloaded/steam-watch/state/state.json

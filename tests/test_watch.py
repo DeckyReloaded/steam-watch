@@ -40,9 +40,10 @@ def make_ui(esm: bool, extra: str = "") -> bytes:
     return buf.getvalue()
 
 
-def manifest(file: str, sha: str, vz: bool, version: str = "100") -> bytes:
+def manifest(file: str, sha: str, vz: bool, version: str = "100", webhelper: str = "webkit.zip.1") -> bytes:
     pkg = f'"zipvz" "{file}" "sha2vz" "{sha}"' if vz else f'"file" "{file}" "sha2" "{sha}"'
-    return f'"steamrt64" {{ "version" "{version}" "steamui_websrc_all" {{ {pkg} }} }}'.encode()
+    web = f'"webkit_steamrt_steamrt64" {{ "file" "{webhelper}" }}'
+    return f'"steamrt64" {{ "version" "{version}" "steamui_websrc_all" {{ {pkg} }} {web} }}'.encode()
 
 
 class FakeCdn:
@@ -72,7 +73,7 @@ class ParseVdf(unittest.TestCase):
 
     def test_package_info(self):
         vz = watch.package_info(watch.parse_vdf(manifest("f.vz", "AB", True).decode()))
-        self.assertEqual(vz, {"version": "100", "file": "f.vz", "sha256": "AB", "vz": True})
+        self.assertEqual(vz, {"version": "100", "file": "f.vz", "sha256": "AB", "vz": True, "webhelper": "webkit.zip.1"})
         plain = watch.package_info(watch.parse_vdf(manifest("f.zip", "CD", False).decode()))
         self.assertFalse(plain["vz"])
         with self.assertRaises(ValueError):
@@ -132,6 +133,17 @@ class CheckChannel(unittest.TestCase):
         again = watch.check_channel("stable", more, result, fetcher=cdn)
         self.assertFalse(again["needles"][-1]["found"])
 
+    def test_rechecks_when_webhelper_changes(self):
+        cdn = FakeCdn(make_ui(esm=False), vz=False)
+        result = watch.check_channel("stable", NEEDLES, None, fetcher=cdn)
+        self.assertEqual(result["webhelper"], "webkit.zip.1")
+        cdn.manifest = manifest(cdn.file, hashlib.sha256(cdn.files["pkg"]).hexdigest(), False, webhelper="webkit.zip.2")
+        again = watch.check_channel("stable", NEEDLES, result, fetcher=cdn)
+        self.assertEqual(again["webhelper"], "webkit.zip.2")
+        # a state saved before the web helper was tracked is checked once more to learn it
+        del again["webhelper"]
+        self.assertIsNotNone(watch.check_channel("stable", NEEDLES, again, fetcher=cdn))
+
     def test_checksum_mismatch(self):
         cdn = FakeCdn(make_ui(esm=False), vz=False, sha="0" * 64)
         with self.assertRaises(ValueError):
@@ -152,6 +164,16 @@ class Report(unittest.TestCase):
         text, attention = watch.report("stable", self.result("esm"), {"version": "1", "build": "webpack"})
         self.assertTrue(attention)
         self.assertIn("changed from webpack to esm", text)
+
+
+    def test_webhelper_change_needs_attention(self):
+        result = self.result("webpack") | {"webhelper": "w2"}
+        text, attention = watch.report("stable", result, {"version": "1", "build": "webpack", "webhelper": "w1"})
+        self.assertTrue(attention)
+        self.assertIn("web helper (CEF) changed", text)
+        self.assertFalse(watch.report("stable", result, {"version": "1", "build": "webpack", "webhelper": "w2"})[1])
+        # no alarm for a state saved before the web helper was tracked
+        self.assertFalse(watch.report("stable", result, {"version": "1", "build": "webpack"})[1])
 
 
 class Lookups(unittest.TestCase):
