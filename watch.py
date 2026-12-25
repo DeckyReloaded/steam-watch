@@ -2,8 +2,9 @@
 
 For each channel: read Valve's client manifest, and if the steamui package changed since the last run, download it,
 verify its SHA-256, unpack it and look for every needle in needles.json in the UI's JavaScript and CSS. The result
-goes to the state file; a report is written for every channel that changed. A new web helper (CEF) package is
-reported too, for a check on a device: no needle can see what changes inside it.
+goes to the state file; a report is written for every channel that needs attention. A new web helper (CEF) package is
+reported too, for a check on a device: no needle can see what changes inside it. A channel that cannot be checked is
+reported on its second failed run in a row.
 
 Usage: python watch.py [--state state.json] [--needles needles.json] [--report report.md] [--channels stable,beta]
 Standard library only. Exit code: 0 ok, 1 a lookup is missing or the UI build changed type, 2 an error.
@@ -23,9 +24,11 @@ import struct
 import sys
 import urllib.request
 import zipfile
+from datetime import date
 from pathlib import Path
 
 import repair
+from upstream import failed_twice, worked
 
 CDN = "https://client-update.steamstatic.com/"
 CHANNELS = {"stable": "steamdeck_stable", "beta": "steamdeck_publicbeta"}
@@ -126,13 +129,11 @@ def ui_build(files: dict[str, str]) -> str:
     raise ValueError("unknown steamui build")
 
 
-def check_needles(files: dict[str, str], needles: list[dict], build: str) -> list[dict]:
-    """For each needle meant for this build: found or not, and in which file."""
+def check_needles(files: dict[str, str], needles: list[dict]) -> list[dict]:
+    """For each needle: found or not, and in which file."""
     haystack = list(files.items())
     results = []
     for needle in needles:
-        if build not in needle["builds"]:
-            continue
         pattern = re.compile(needle["regex"]) if "regex" in needle else None
         where = next(
             (path for path, text in haystack if (pattern.search(text) if pattern else needle["text"] in text)),
@@ -144,7 +145,6 @@ def check_needles(files: dict[str, str], needles: list[dict], build: str) -> lis
 
 LOOKUP_FINDS = {"var", "export", "moduleByExport", "scopeByVar", "module"}
 LOOKUP_SOURCES = {"fn", "type", "render", "value"}
-BUILDS = ["webpack", "esm"]
 
 
 def _matcher_problem(m, where: str) -> str | None:
@@ -180,8 +180,6 @@ def lookups_problems(data) -> list[str]:
             if not isinstance(w, dict) or w.get("find") not in LOOKUP_FINDS:
                 problems.append(f"{where}: unknown find")
                 continue
-            if "builds" in w and not (isinstance(w["builds"], list) and set(w["builds"]) <= set(BUILDS)):
-                problems.append(f"{where}: bad builds")
             for key in ("match", "pick"):
                 if key in w or key == "match":
                     problem = _matcher_problem(w.get(key), f"{where}.{key}")
@@ -199,8 +197,7 @@ def needles_from_lookups(data) -> list[dict]:
                 m = w.get(key) or {}
                 for test in ("includes", "equals", "regex"):
                     if test in m:
-                        needle = {"id": f"{lookup_id}[{i}].{key}", "feature": "lookups.json",
-                                  "builds": w.get("builds", BUILDS)}
+                        needle = {"id": f"{lookup_id}[{i}].{key}", "feature": "lookups.json"}
                         needle["regex" if test == "regex" else "text"] = m[test]
                         needles.append(needle)
     return needles
@@ -222,7 +219,7 @@ def check_channel(channel: str, needles: list[dict], seen: dict | None, fetcher=
         raise ValueError(f"{info['file']}: SHA-256 does not match the manifest")
     files = read_ui(decode_vz(data) if info["vz"] else data)
     build = ui_build(files)
-    results = check_needles(files, needles, build)
+    results = check_needles(files, needles)
     by_id = {n["id"]: n for n in needles}
     before = {n["id"]: n.get("context") for n in (seen or {}).get("needles", [])}
     for r in results:
@@ -305,15 +302,19 @@ def main(argv: list[str] | None = None) -> int:
             result = check_channel(channel, needles, state.get(channel), fetcher=fetch)
         except Exception as e:  # one channel failing must not hide the other
             print(f"{channel}: {e}", file=sys.stderr)
-            sections.append(f"## Steam {channel}\n\nCheck failed: {e}\n")
             failed = True
+            if failed_twice(state, channel):
+                # the date: an issue is not opened twice with the same title
+                sections.append(f"## Steam {channel} not checked since {date.today()}\n\nTwo runs in a row failed: {e}\n")
             continue
+        worked(state, channel)
         if result is None:
             print(f"{channel}: unchanged ({state[channel]['version']})")
             continue
         text, needs = report(channel, result, state.get(channel))
-        sections.append(text)
-        attention |= needs
+        if needs:
+            sections.append(text)
+            attention = True
         proposals += repair.ways(result, needles, channel)
         state[channel] = result
         missing = sum(not n["found"] for n in result["needles"])

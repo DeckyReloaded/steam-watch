@@ -14,8 +14,8 @@ AFTER = 'location:e.location,PopupNotificationGroup:e.group,EnsureVisibleToasts:
 OLD = FILLER + BEFORE + 'controller:"notification",method:' + AFTER + FILLER
 NEW = FILLER + FILLER + BEFORE.replace("e=>", "t=>") + "controller:`notification`,method:" + AFTER.replace("e.", "t.") + FILLER
 
-NEEDLE = {"id": "toast-renderer-webpack", "feature": "F", "builds": ["webpack"], "text": 'controller:"notification",method:',
-          "lookup": {"id": "toast-renderer", "webpack": {"find": "export", "of": "fn"}}}
+NEEDLE = {"id": "toast-renderer", "feature": "F", "text": 'controller:"notification",method:',
+          "lookup": {"id": "toast-renderer", "find": "export", "of": "fn"}}
 
 
 class RepairTest(unittest.TestCase):
@@ -32,11 +32,10 @@ class RepairTest(unittest.TestCase):
 
     def test_a_proposal_becomes_a_way_once(self):
         ctx = repair.context({"a.js": OLD}, NEEDLE)
-        result = {"version": "2", "build": "webpack", "needles": [
+        result = {"version": "2", "build": "esm", "needles": [
             {"id": NEEDLE["id"], "found": False, "context": ctx, "proposal": repair.propose(ctx, {"b.js": NEW})}]}
         proposals = repair.ways(result, [NEEDLE], "stable")
-        self.assertEqual(proposals[0]["way"], {"find": "export", "match": {"of": "fn", "includes": "controller:`notification`,method:"},
-                                               "builds": ["webpack"]})
+        self.assertEqual(proposals[0]["way"], {"find": "export", "match": {"of": "fn", "includes": "controller:`notification`,method:"}})
         lookups = {"format": 1, "lookups": {}}
         self.assertEqual(len(repair.apply(proposals, lookups)), 1)
         self.assertEqual(repair.apply(proposals, lookups), [])
@@ -44,7 +43,7 @@ class RepairTest(unittest.TestCase):
 
     def test_the_command_writes_lookups_and_a_body(self):
         ctx = repair.context({"a.js": OLD}, NEEDLE)
-        result = {"version": "2", "build": "webpack", "needles": [
+        result = {"version": "2", "build": "esm", "needles": [
             {"id": NEEDLE["id"], "found": False, "context": ctx, "proposal": repair.propose(ctx, {"b.js": NEW})}]}
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)

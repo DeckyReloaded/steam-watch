@@ -15,9 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import watch  # noqa: E402
 
 NEEDLES = [
-    {"id": "both", "feature": "F", "builds": ["webpack", "esm"], "text": "QuickAccessMenuBrowserView"},
-    {"id": "esm-only", "feature": "F", "builds": ["esm"], "regex": r"routePath:[\w$]+\.match"},
-    {"id": "webpack-only", "feature": "F", "builds": ["webpack"], "text": "router-backstack"},
+    {"id": "text", "feature": "F", "text": "QuickAccessMenuBrowserView"},
+    {"id": "regex", "feature": "F", "regex": r"routePath:[\w$]+\.match"},
 ]
 
 
@@ -34,7 +33,7 @@ def make_ui(esm: bool, extra: str = "") -> bytes:
     with zipfile.ZipFile(buf, "w") as zf:
         index = '<script type="module" src="x.js"></script>' if esm else "<script src='sp.js'></script>"
         zf.writestr("steamui/index.html", index)
-        body = "QuickAccessMenuBrowserView;" + ("routePath:e.match?.path" if esm else "webpackChunksteamui;router-backstack")
+        body = "QuickAccessMenuBrowserView;routePath:e.match?.path" + ("" if esm else ";webpackChunksteamui")
         zf.writestr("steamui/main.js", body + extra)
         zf.writestr("steamui/image.png", b"\x89PNG")
     return buf.getvalue()
@@ -103,17 +102,17 @@ class Needles(unittest.TestCase):
         with self.assertRaises(ValueError):
             watch.ui_build({"steamui/index.html": "<html>"})
 
-    def test_only_needles_for_the_build(self):
+    def test_found(self):
         files = watch.read_ui(make_ui(esm=True))
         self.assertNotIn("steamui/image.png", files)
-        results = {r["id"]: r for r in watch.check_needles(files, NEEDLES, "esm")}
-        self.assertEqual(set(results), {"both", "esm-only"})
+        results = {r["id"]: r for r in watch.check_needles(files, NEEDLES)}
+        self.assertEqual(set(results), {"text", "regex"})
         self.assertTrue(all(r["found"] for r in results.values()))
-        self.assertEqual(results["esm-only"]["file"], "steamui/main.js")
+        self.assertEqual(results["regex"]["file"], "steamui/main.js")
 
     def test_missing(self):
         files = {"steamui/main.js": "nothing here"}
-        results = watch.check_needles(files, NEEDLES, "webpack")
+        results = watch.check_needles(files, NEEDLES)
         self.assertEqual([r["found"] for r in results], [False, False])
 
 
@@ -129,7 +128,7 @@ class CheckChannel(unittest.TestCase):
     def test_rechecks_when_needles_change(self):
         cdn = FakeCdn(make_ui(esm=False), vz=False)
         result = watch.check_channel("stable", NEEDLES, None, fetcher=cdn)
-        more = NEEDLES + [{"id": "new", "feature": "F", "builds": ["webpack"], "text": "gone"}]
+        more = NEEDLES + [{"id": "new", "feature": "F", "text": "gone"}]
         again = watch.check_channel("stable", more, result, fetcher=cdn)
         self.assertFalse(again["needles"][-1]["found"])
 
@@ -181,7 +180,7 @@ class Lookups(unittest.TestCase):
         "format": 1,
         "lookups": {
             "toast-renderer": [
-                {"find": "var", "match": {"of": "fn", "includes": "controller:`notification`"}, "builds": ["esm"]}
+                {"find": "var", "match": {"of": "fn", "includes": "controller:`notification`"}}
             ],
             "route": [
                 {
@@ -209,19 +208,17 @@ class Lookups(unittest.TestCase):
                     {"find": "eval", "match": {"of": "fn", "includes": "x"}},
                     {"find": "var", "match": {"of": "fn", "includes": "x", "regex": "y"}},
                     {"find": "var", "match": {"of": "fn", "regex": "("}},
-                    {"find": "var", "match": {"of": "fn", "includes": "x"}, "builds": ["x86"]},
                     {"find": "var"},
                 ],
                 "b": "nope",
             },
         }
-        self.assertEqual(len(watch.lookups_problems(bad)), 6)
+        self.assertEqual(len(watch.lookups_problems(bad)), 5)
         self.assertEqual(watch.lookups_problems({"format": 2}), ["not a format 1 lookups file"])
 
     def test_needles_from_ways(self):
         needles = {n["id"]: n for n in watch.needles_from_lookups(self.GOOD)}
         self.assertEqual(set(needles), {"toast-renderer[0].match", "route[0].match", "route[0].pick"})
-        self.assertEqual(needles["toast-renderer[0].match"]["builds"], ["esm"])
         self.assertEqual(needles["route[0].match"]["text"], "router-backstack")
         self.assertIn("regex", needles["route[0].pick"])
 
@@ -248,14 +245,34 @@ class Main(unittest.TestCase):
             def broken(url):
                 raise OSError("offline")
 
-            with mock.patch.object(watch, "fetch", broken):
-                self.assertEqual(watch.main(args + ["--channels", "stable"]), 2)
+            for reported in (False, True, False):  # only on the second failed run in a row
+                rep.unlink(missing_ok=True)
+                with mock.patch.object(watch, "fetch", broken):
+                    self.assertEqual(watch.main(args + ["--channels", "stable"]), 2)
+                self.assertEqual(rep.exists(), reported)
             self.assertEqual(json.loads(state.read_text())["stable"]["build"], "esm")
             # a broken lookups.json is reported and fails the run
             lookups.write_text(json.dumps({"format": 1, "lookups": {"a": [{"find": "eval"}]}}))
             with mock.patch.object(watch, "fetch", esm):
                 self.assertEqual(watch.main(args + ["--channels", "stable"]), 2)
             self.assertIn("The loader drops these ways", rep.read_text())
+
+    def test_a_harmless_change_is_not_reported_when_the_other_channel_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state, rep = Path(tmp, "state.json"), Path(tmp, "report.md")
+            needles = Path(tmp, "needles.json")
+            needles.write_text(json.dumps({"needles": NEEDLES}))
+            good = FakeCdn(make_ui(esm=True), vz=False)
+
+            def beta_down(url):
+                if watch.CHANNELS["beta"] in url:
+                    raise OSError("offline")
+                return good(url)
+
+            with mock.patch.object(watch, "fetch", beta_down):
+                self.assertEqual(watch.main(["--state", str(state), "--needles", str(needles), "--report", str(rep)]), 2)
+            self.assertIn("stable", json.loads(state.read_text()))
+            self.assertFalse(rep.exists())
 
 
 if __name__ == "__main__":

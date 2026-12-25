@@ -105,10 +105,9 @@ def ways(result: dict, needles: list[dict], channel: str) -> list[dict]:
     out = []
     for r in result["needles"]:
         p, lookup = r.get("proposal"), by_id.get(r["id"], {}).get("lookup")
-        template = (lookup or {}).get(result["build"])
-        if not p or not template or p["found"] < 1 or len(p["text"]) < MIN_TEXT or "\n" in p["text"]:
+        if not p or not lookup or p["found"] < 1 or len(p["text"]) < MIN_TEXT or "\n" in p["text"]:
             continue
-        way = {"find": template["find"], "match": {"of": template["of"], "includes": p["text"]}, "builds": [result["build"]]}
+        way = {"find": lookup["find"], "match": {"of": lookup["of"], "includes": p["text"]}}
         out.append({"lookup": lookup["id"], "needle": r["id"], "channel": channel, "version": result["version"],
                     "likeness": p["likeness"], "was": r["context"]["match"], "way": way})
     return out

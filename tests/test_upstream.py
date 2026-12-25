@@ -81,6 +81,33 @@ class UpstreamTest(unittest.TestCase):
             state = json.loads((Path(d) / "state.json").read_text(encoding="utf-8"))
             self.assertIn(REPO, state["upstream"])
 
+    def test_a_change_is_reported_also_when_another_source_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            fake = Fake()
+            self.run_once(fake, d)
+            fake.tags.append("v3.3.2")
+
+            def broken(url, accept=None):
+                if url.startswith(upstream.NPM):
+                    raise OSError("npm down")
+                return fake(url, accept)
+
+            code, text = self.run_once(broken, d)
+            self.assertEqual(code, 2)
+            self.assertIn("`v3.3.2`", text)
+            self.assertNotIn("npm down", text)  # one failed run can be the network
+
+    def test_a_source_is_reported_once_when_it_fails_twice_in_a_row(self):
+        with tempfile.TemporaryDirectory() as d:
+            def down(url, accept=None):
+                raise OSError("down")
+
+            self.assertEqual(self.run_once(down, d), (2, ""))
+            self.assertEqual(self.run_once(Fake(), d), (0, ""))
+            self.assertEqual(self.run_once(down, d), (2, ""))
+            self.assertEqual(self.run_once(down, d)[1].count("Two runs in a row failed"), 4)
+            self.assertEqual(self.run_once(down, d), (2, ""))
+
 
 if __name__ == "__main__":
     unittest.main()

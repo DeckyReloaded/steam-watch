@@ -1,5 +1,5 @@
 {
   "format": 1,
-  "about": "Extra ways for DeckyReloaded to find things in Steam's UI, tried before the ways built into the loader. Keys are lookup ids (findInSteam in decky-reloaded/frontend). Data only, format in LOOKUPS.md. The loader downloads this file at most every 6 hours and uses it from its next start.",
+  "about": "Extra ways for DeckyReloaded to find things in Steam's UI, tried when the ways built into the loader find nothing. Keys are lookup ids (findInSteam in decky-reloaded/frontend). Data only, format in LOOKUPS.md. The loader downloads this file at most every 6 hours and uses it from its next start.",
   "lookups": {}
 }

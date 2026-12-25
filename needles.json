@@ -1,211 +1,155 @@
 {
-  "about": "What DeckyReloaded looks up in Steam's UI, as text or a regular expression to find in the steamui JavaScript and CSS. builds: webpack (stable today) and/or esm (Vite ES modules, beta today). Keep in step with findInSteam calls in decky-reloaded/frontend. lookup: how the loader finds it with this text (lookup id and, per build, find and of), so a proposed new text can become a way in lookups.json.",
+  "about": "What DeckyReloaded and its @decky/ui look up in Steam's UI, as text or a regular expression to find in the steamui JavaScript and CSS. Keep in step with findInSteam calls in decky-reloaded/frontend. lookup: how the loader finds it with this text (lookup id, find and of), so a proposed new text can become a way in lookups.json.",
   "needles": [
-    {
-      "id": "webpack-chunks",
-      "feature": "Module system (webpack)",
-      "builds": [
-        "webpack"
-      ],
-      "text": "webpackChunksteamui"
-    },
     {
       "id": "esm-module-deps",
       "feature": "Module system (ES modules dependency list)",
-      "builds": [
-        "esm"
-      ],
       "text": "__vite__mapDeps"
     },
     {
       "id": "react",
       "feature": "React globals",
-      "builds": [
-        "webpack",
-        "esm"
-      ],
       "text": "useLayoutEffect"
     },
     {
       "id": "route",
       "feature": "Route component (plugin pages)",
-      "builds": [
-        "webpack",
-        "esm"
-      ],
       "regex": "routePath:[\\w$]+\\.match\\?\\.path."
-    },
-    {
-      "id": "router-backstack",
-      "feature": "Router stack module (plugin pages)",
-      "builds": [
-        "webpack"
-      ],
-      "text": "router-backstack"
-    },
-    {
-      "id": "toast-renderer-webpack",
-      "feature": "Toast renderer (notifications)",
-      "builds": [
-        "webpack"
-      ],
-      "text": "controller:\"notification\",method:",
-      "lookup": {
-        "id": "toast-renderer",
-        "webpack": {
-          "find": "export",
-          "of": "fn"
-        }
-      }
     },
     {
       "id": "toast-renderer-esm",
       "feature": "Toast renderer (notifications)",
-      "builds": [
-        "esm"
-      ],
       "text": "controller:`notification`,method:",
       "lookup": {
         "id": "toast-renderer",
-        "esm": {
-          "find": "var",
-          "of": "fn"
-        }
+        "find": "var",
+        "of": "fn"
       }
     },
     {
       "id": "toast-popup-class",
       "feature": "Toast look (popup classes)",
-      "builds": [
-        "esm"
-      ],
       "text": "kg8VJS07NZk-"
-    },
-    {
-      "id": "toast-template-class",
-      "feature": "Toast look (template classes)",
-      "builds": [
-        "webpack"
-      ],
-      "text": "ShortTemplate"
     },
     {
       "id": "quick-access-menu",
       "feature": "Quick Access tab",
-      "builds": [
-        "webpack",
-        "esm"
-      ],
       "text": "QuickAccessMenuBrowserView",
       "lookup": {
         "id": "quick-access-menu",
-        "esm": {
-          "find": "scopeByVar",
-          "of": "type"
-        },
-        "webpack": {
-          "find": "moduleByExport",
-          "of": "type"
-        }
+        "find": "scopeByVar",
+        "of": "type"
       }
     },
     {
       "id": "quick-access-embedded",
       "feature": "Quick Access tab",
-      "builds": [
-        "webpack",
-        "esm"
-      ],
       "text": "QuickAccessMenuEmbedded"
     },
     {
       "id": "focus-nav-controller",
       "feature": "Plugin loading (findSP) and crash guard",
-      "builds": [
-        "webpack",
-        "esm"
-      ],
       "text": "FocusNavController"
     },
     {
       "id": "panel-section-row-class",
       "feature": "@decky/ui 5 class table (PanelSectionRow)",
-      "builds": [
-        "esm"
-      ],
       "text": "_9JrFoR36S-s-"
     },
     {
       "id": "dialog-field-class",
       "feature": "@decky/ui 5 class table (gamepadDialogClasses.Field)",
-      "builds": [
-        "esm"
-      ],
       "text": "kwxrGJQL5-4-"
     },
     {
       "id": "vr-bar-button",
       "feature": "VR dashboard button",
-      "builds": [
-        "esm"
-      ],
       "text": "VRDashboardBarSmallButtonActive",
       "lookup": {
         "id": "vr-bar-button",
-        "esm": {
-          "find": "var",
-          "of": "render"
-        }
+        "find": "var",
+        "of": "render"
       }
     },
     {
       "id": "vr-bar",
       "feature": "VR dashboard button",
-      "builds": [
-        "esm"
-      ],
       "text": "vrLocation==`dashboard-bar`",
       "lookup": {
         "id": "vr-bar",
-        "esm": {
-          "find": "var",
-          "of": "type"
-        }
+        "find": "var",
+        "of": "type"
       }
-    },
-    {
-      "id": "error-store-webpack",
-      "feature": "Crash screen and crash guard",
-      "builds": [
-        "webpack"
-      ],
-      "regex": "\\(\\)=>\\([\\w$]+\\|\\|(?:[\\w$]+\\(|\\([\\w$]+=)new [\\w$]+\\),[\\w$]+\\)"
     },
     {
       "id": "error-store-esm",
       "feature": "Crash screen and crash guard",
-      "builds": [
-        "esm"
-      ],
       "text": "()=>(store||=new CErrorReportingStore,store)"
     },
     {
       "id": "error-boundary",
       "feature": "Crash screen and crash guard",
-      "builds": [
-        "webpack",
-        "esm"
-      ],
       "text": "lastErrorKey"
     },
     {
       "id": "store-tab-count",
       "feature": "Store tab counter",
-      "builds": [
-        "webpack",
-        "esm"
-      ],
       "text": "TabCount"
+    },
+    {
+      "id": "router-root",
+      "feature": "Router node (plugin pages, store, settings)",
+      "text": "Settings.Root()"
+    },
+    {
+      "id": "quick-access-tree",
+      "feature": "Quick Access tab",
+      "text": "onFocusNavDeactivated"
+    },
+    {
+      "id": "navigation-trees",
+      "feature": "Plugin loading (findSP)",
+      "text": "m_rgGamepadNavigationTrees"
+    },
+    {
+      "id": "app-ready",
+      "feature": "Panel start",
+      "text": "BFinishedInitBeforeLogin"
+    },
+    {
+      "id": "error-blacklist",
+      "feature": "Crash guard",
+      "text": "BIsBlacklisted"
+    },
+    {
+      "id": "slider-field",
+      "feature": "@decky/ui SliderField",
+      "text": "SliderField`,"
+    },
+    {
+      "id": "toggle-field",
+      "feature": "@decky/ui ToggleField",
+      "text": "ToggleField`,"
+    },
+    {
+      "id": "toggle",
+      "feature": "@decky/ui Toggle",
+      "text": ".ToggleOff)"
+    },
+    {
+      "id": "context-menu-create",
+      "feature": "@decky/ui showContextMenu",
+      "text": ".CreateContextMenuInstance("
+    },
+    {
+      "id": "context-menu-manager",
+      "feature": "@decky/ui showContextMenu",
+      "text": "GetContextMenuManagerFromWindow("
+    },
+    {
+      "id": "modal",
+      "feature": "@decky/ui showModal",
+      "text": ".ShowPortalModal()"
     }
   ]
 }

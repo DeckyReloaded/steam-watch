@@ -2,7 +2,8 @@
 
 For each upstream repository: new commits on the default branch, new and moved branches, new tags and new or updated
 open pull requests; for each npm package: new versions. The last seen state goes to the state file (key "upstream");
-a report is written when anything is new. The first run of a source only records it.
+a report is written when anything is new. The first run of a source only records it. A source that fails is reported on
+its second failed run in a row, and not again until it has worked.
 
 Usage: python upstream.py [--state state.json] [--report upstream.md]
 Standard library only; GH_TOKEN, when set, raises GitHub's rate limit. Exit code: 0 nothing new, 1 something new, 2 an error.
@@ -31,6 +32,17 @@ def get_json(url: str, accept: str = "application/vnd.github+json"):
         headers["Authorization"] = f"Bearer {token}"
     with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=TIMEOUT) as res:
         return json.load(res)
+
+
+def failed_twice(state: dict, name: str) -> bool:
+    """Count a failed run of a source in the state; True only on the second in a row: one is often just the network."""
+    failing = state.setdefault("failing", {})
+    failing[name] = failing.get(name, 0) + 1
+    return failing[name] == 2
+
+
+def worked(state: dict, name: str) -> None:
+    state.get("failing", {}).pop(name, None)
 
 
 def pages(url: str, getter, limit: int = 10) -> list:
@@ -141,7 +153,10 @@ def main(argv: list[str] | None = None, getter=get_json) -> int:
         except Exception as e:  # one source failing must not hide the others
             print(f"{repo}: {e}", file=sys.stderr)
             failed = True
+            if failed_twice(state, repo):
+                sections += [f"## {repo}", "", f"Two runs in a row failed: {e}", ""]
             continue
+        worked(state, repo)
         sections += lines
         seen[repo] = now
         print(f"{repo}: {'changes' if lines else 'nothing new'}")
@@ -151,7 +166,10 @@ def main(argv: list[str] | None = None, getter=get_json) -> int:
         except Exception as e:
             print(f"{name}: {e}", file=sys.stderr)
             failed = True
+            if failed_twice(state, name):
+                sections += [f"## npm {name}", "", f"Two runs in a row failed: {e}", ""]
             continue
+        worked(state, name)
         lines = package_report(name, now, seen[f"npm:{name}"]) if f"npm:{name}" in seen else []
         sections += lines
         seen[f"npm:{name}"] = now
