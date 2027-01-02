@@ -1,0 +1,1333 @@
+{
+  "stable": {
+    "version": "1797911173",
+    "file": "steamui_websrc_all.zip.vz.7b5a36a310c2a7478858d8e9852f2f05c921ee2c_29518060",
+    "webhelper": "webkit_steamrt_steamrt64.zip.f703ab35812242ffb174ae6a2a6c03eeddf5a8ca",
+    "build": "esm",
+    "needles_id": "ed37458a59b2b7c8",
+    "needles": [
+      {
+        "id": "esm-module-deps",
+        "feature": "Module system (ES modules dependency list)",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "const ",
+          "match": "__vite__mapDeps",
+          "after": "=(i,m=__vite__mapDeps,d=(m.f||(m.f=[\"./chunk~10c934b72c.js?contenthash=BtBwXv4s\",\"./chunk~f025431ab0.js?contenthash=C8f2gWku\",\"./chunk~3126832f23.js?contenthash=CIgNiYuq\",\"./chunk~ede3e357a2.js?contenthash=DWI9N0PZ\",\"./chunk~9302435e81.js?contenthash=DpC9ZrAj\",\"./library.js?contenthash=BTXo0Y_t\",\"./"
+        }
+      },
+      {
+        "id": "react",
+        "feature": "React globals",
+        "found": true,
+        "file": "steamui/chunk~008c00a198.js",
+        "context": {
+          "file": "steamui/chunk~008c00a198.js",
+          "before": "ctive:u,refDiv:d}=x(r,o,s);return!r&&!u&&!a?null:(0,y.jsx)(`div`,{id:t,role:n,className:i,ref:d,style:l,inert:!r,children:c})}function x(e,t=`height`,n=250){let r=g.useRef(null),i=g.useRef(!0),[a,o]=g.useState(`idle`),[s,c]=g.useState(e?{}:{[t]:`0px`,overflow:`hidden`}),[l,u]=g.useState(e);return g.",
+          "match": "useLayoutEffect",
+          "after": "(()=>{i.current||o(`start`),e&&u(e)},[e]),g.useLayoutEffect(()=>(i.current=!1,()=>{i.current=!0}),[]),g.useLayoutEffect(()=>{let n=r.current,i=t==`height`?`scrollHeight`:`scrollWidth`,s=()=>{v.unstable_batchedUpdates(()=>{c(e?{}:{[t]:`0px`,overflow:`hidden`}),o(`idle`),u(e)})};if(a==`start`){let r=n"
+        }
+      },
+      {
+        "id": "route",
+        "feature": "Route component (plugin pages)",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "{r||(i?console.error(`Detected nested use of route tracking at \"${n}\". Ignoring double report.`):t_.ReportRouteMatch(n))},[n,i,r]),(0,Y.jsx)(fHt.Provider,{value:!0,children:t})}function Uk(e){let{children:t,...n}=e,r=e=>typeof t==`function`?t(e):t;return(0,Y.jsx)(Ua,{...n,children:e=>(0,Y.jsx)(pHt,{",
+          "match": "routePath:e.match?.path,",
+          "after": "disabled:!e.match,children:r(e)})})}function mHt(e){let t=hHt(),n=(0,q.useRef)(void 0);if(!n.current)try{n.current=$ue(t||{initialEntries:[e]})}catch(t){console.error(t),n.current=$ue({initialEntries:[e]})}let r=n.current;return gHt(r),r}function hHt(){return(0,q.useRef)(void 0).current}function gHt"
+        }
+      },
+      {
+        "id": "toast-renderer-esm",
+        "feature": "Toast renderer (notifications)",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "){return q.useCallback(t=>{let n=(0,Y.jsxs)(ea,{children:[(0,Y.jsx)(V,{onSelected:()=>SteamClient.WebChat.OpenURLInClient(e,0,!1),children:A(`#Overlay_FriendInviteToGame_Accept`)}),!1]});Zi(n,t)},[e])}function f4(e){let{className:t,group:n,...r}=e,i=ze(),a=dNi(e.group.eType);return a?(0,Y.jsx)(s6e,{",
+          "match": "controller:`notification`,method:",
+          "after": "uee(i),submethod:wte(e.location),children:(0,Y.jsx)(a,{className:t,group:n,...r})}):null}function p4(e,t){t.read||window.setTimeout(()=>T8.MarkItemRead(t.notification_id),0),e(null)}function Uji(){K(()=>{Oee(new Date().setHours(24,0,0,0)-new Date().getTime())})}function m4(e){let[t]=Y9(`b24HourClock"
+        }
+      },
+      {
+        "id": "toast-popup-class",
+        "feature": "Toast look (popup classes)",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "me:X2,children:[(0,Y.jsx)(`div`,{className:aAi,children:i}),(0,Y.jsxs)(`div`,{className:U(oAi,!c&&`ho1ru92H8AU-`),children:[(0,Y.jsx)(`span`,{className:U(Kki,sAi),children:e.icon}),a]})]})]})]})}var vAi=`vjeKRorxqWY-`,yAi=`UWjdKshdhD8-`,bAi=`RZ1644uUH-k-`,xAi=`_5LTIC-a3DVw-`,SAi=`BXKoUPp7c7k-`,CAi=`",
+          "match": "kg8VJS07NZk-",
+          "after": "`,wAi=`_8zZun04K77E-`,TAi=`rK6Z0uFfmRo-`;function Z2(e){let{onActivate:t,onDismiss:n,logo:r,icon:i,title:a,body:o,personaStatus:s,className:c,singleLineOnly:l,fullWidth:u,bodySuffix:d,bodySuffixToken:f}=e,p=G2(t,n);return d&&f&&(o=er(f,(0,Y.jsx)(`span`,{className:wAi,children:o}),(0,Y.jsx)(`span`,{c"
+        }
+      },
+      {
+        "id": "quick-access-menu",
+        "feature": "Quick Access tab",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "me(a)}),s=e.setTimeout(a,250);return()=>{e.cancelAnimationFrame(o),e.clearTimeout(s)}},[t,r]),(0,Y.jsx)(`div`,{ref:n,className:U(jOi,e.expanded&&`Zvt57afU2Ro-`,t&&r&&`K5gxAOC-Crk-`),children:e.children})}var JPi=q.memo(function(e){let{active:t}=e,n=tn(t,KPi),r=Lo(Z.GamepadUI.AppRunning());R6(n&&!r,`",
+          "match": "QuickAccessMenuBrowserView",
+          "after": "`);let i=GL({name:`QuickAccess`});CI(i?.GetRenderElement()?.ownerDocument.defaultView);let a=FF()==NF.Friends,o=K(()=>jF.qamFriendsExpanded)&&a,[s,c]=q.useState(null),[l,u]=q.useState(null),d=eFi(l??void 0),f=o||d,{fnOnFocusNavActivated:p,fnOnFocusNavDeactivated:m}=yOi(MF.QuickAccess,i,s??e.ModalMan"
+        }
+      },
+      {
+        "id": "quick-access-embedded",
+        "feature": "Quick Access tab",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "usNavActivated:p,onFocusNavDeactivated:m,refModalManager:c,refContextMenuManager:u})}),i.GetRenderElement())})]})}),YPi=q.memo(function(e){let{active:t}=e,n=tn(t,100),[r,i]=q.useState(!1),a=t||r||n;d4t(a);let[o,s]=q.useState(!1);q.useEffect(()=>s(a),[a]);let c=Lo(Z.GamepadUI.AppRunning());R6(o&&!c,`",
+          "match": "QuickAccessMenuEmbedded",
+          "after": "`);let l=eN(),u=q.useCallback(()=>{l.OnMenuDeactivated(MF.QuickAccess)},[l]),d=q.useCallback(()=>{l.ToggleSideMenu(MF.QuickAccess,!0)},[l]),f=FF(),p=f==NF.Friends,m=K(()=>jF.qamFriendsExpanded)&&p,h=JM().BrowserWindow,g=eFi(ua.GetContextMenuManagerFromWindow(h?.document.body)),_=m||g&&f==NF.VoiceCha"
+        }
+      },
+      {
+        "id": "focus-nav-controller",
+        "feature": "Plugin loading (findSP) and crash guard",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "nSourceSupportsFocus=Mee(this.m_navigationSource,e=>lc(e?.eActivationSourceType));m_bShowDebugFocusRing=Qt(!1);m_glyphInfo=Qt({nControllerType:4,nControllerStyle:100});m_bRestoringHistory=!1;m_nSystemKeyAppIDHint;m_fnSystemKeyContextResolver;m_fnGamepadEventUpdateBatcher=e=>e();constructor(){window.",
+          "match": "FocusNavController",
+          "after": "=this}Init(){this.m_bShowDebugFocusRing.Set(vFe())}CreateContext(e,t,n){let r=new gFe(this,e,t,n);return this.m_rgAllContexts.push(r),setTimeout(()=>this.m_ContextSetChangedCallbacks.Dispatch(),0),r}DestroyContext(e){un(this.m_rgAllContexts,e),this.m_ContextSetChangedCallbacks.Dispatch()}GetDefaultC"
+        }
+      },
+      {
+        "id": "panel-section-row-class",
+        "feature": "@decky/ui 5 class table (PanelSectionRow)",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "G9YQ-`,Ggt=`tFGUIVhiAFc-`,Kgt=`YIwb1-SU2Rg-`,qgt=`jkswSf39sAQ-`,Jgt=`kCAZczB6-44-`,Ygt=`_1y3n7lUHTew-`,Xgt=`_0ERsCKj3LeY-`,Zgt=`fF7a4xm-FS4-`,Qgt=`S0QDCtpygmk-`,$gt=`M7CnvxY-wpk-`,e_t=`TUd-z1ogJ2g-`,t_t=`c41dx2xfkBw-`,n_t=`orWvGW5rr8M-`,r_t=`cGtmpwuGgRg-`,i_t=`_9wgVBRkm6zw-`,a_t=`yBEtdT3lf6U-`,o_t=`",
+          "match": "_9JrFoR36S-s-",
+          "after": "`,s_t=`_1kAI3Rhcm7A-`,c_t=`cIYRXEVET-4-`,l_t=`QCa0sWFbKlk-`,u_t=`BgbrEBEsd6Y-`,d_t=`_2viJlu9cEvw-`,f_t=`oEjHw1q8Cb4-`,p_t=`l-rDYsOPUnQ-`,m_t=`ulFglWu9zwQ-`,h_t=`fxnJELGtGFs-`,g_t=`e4aBEVu0wVo-`,__t=`pABbpnhDLJU-`;function rC(e){let{title:t,children:n}=e;return(0,Y.jsxs)(`div`,{className:r_t,children"
+        }
+      },
+      {
+        "id": "dialog-field-class",
+        "feature": "@decky/ui 5 class table (gamepadDialogClasses.Field)",
+        "found": true,
+        "file": "steamui/chunk~1fa4b8f2ff.js",
+        "context": {
+          "file": "steamui/chunk~1fa4b8f2ff.js",
+          "before": "nPaste:this.OnPaste,onCut:this.OnCut})}};I([f],fs.prototype,`InternalOnInput`,null),I([f],fs.prototype,`OnKeyUp`,null),I([f],fs.prototype,`OnBlur`,null),I([f],fs.prototype,`OnClick`,null),I([f],fs.prototype,`OnPaste`,null),I([f],fs.prototype,`OnCut`,null);var ps=`lEqqqt0n--k-`,ms=`LfGMZCNzH20-`,hs=`",
+          "match": "kwxrGJQL5-4-",
+          "after": "`,gs=`VCubv9Yx4Q0-`,_s=`PZj-hOZa3Q8-`,vs=`tZJ0p3KkoMw-`,ys=`d9idqOcUtlU-`,bs=`BS96L19566Q-`,xs=`KCUAMncpiAg-`,Ss=`ApdBYSq-TZo-`,Cs=`_7IQ7dO6JJsQ-`,ws=`_4UYxIKgcQq4-`,Ts=`_92AC1lv53VI-`,Es=`P3v2mjrES6c-`,Ds=`S9g96mcfmi4-`,Os=`WZzEh-SQnS4-`,ks=`lLuNx2UE5xM-`,As=`_3voolpCtr6w-`,js=`UyZdvt4zZpI-`,Ms=`af"
+        }
+      },
+      {
+        "id": "vr-bar-button",
+        "feature": "VR dashboard button",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "HasFocus()||h.current?.closePopup())},[h]);return(0,Y.jsx)(z4,{refBarPopupHandle:p?g:void 0,popupContents:a,refButton:C,tooltip:r,onPopupVisibilityChange:s,children:(e,t)=>(0,Y.jsx)(B,{...c,className:U(`VRDashboardBarSmallButton`,W6t,m&&`HWXBFD3PQd4-`,(n||h.current?.BPopupOpen())&&U(`BjBtPsjbotc-`,`",
+          "match": "VRDashboardBarSmallButtonActive",
+          "after": "`),c.className),style:{...c.style,\"--bar-item-padding-pct\":S.toString()},focusable:m,focusRingSizeElementID:w,focusRingHasBorderRadius:!0,onGamepadDirection:ee,ref:e,navRef:t,onPointerDown:b,onActivate:m?v:void 0,onGamepadBlur:te,children:(0,Y.jsx)(`div`,{className:K6t,id:w,children:(0,Y.jsx)(`div`,"
+        }
+      },
+      {
+        "id": "vr-bar",
+        "feature": "VR dashboard button",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "ceExpanded:!0,showSearch:!o}):void 0}),n&&t&&!o&&(0,Y.jsx)(So,{children:(0,Y.jsx)(Eta,{onActivate:()=>i.Account()})})]})]})}),Pta=q.memo(function(e){jA();let t=ZM(),n=K7(),r=H9(),i=t.mode==XM.ControllerConfigurator&&t.forcedAppID!=0,a=IF(NF.VoiceChat),o=XPi(`dashboard-bar`),s=P5(16),c=o.filter(e=>e.",
+          "match": "vrLocation==`dashboard-bar`",
+          "after": "||!s).map(e=>(0,Y.jsx)(So,{children:(0,Y.jsx)(tta,{tab:e})},e.key));return(0,Y.jsxs)(P6.Provider,{value:{region:2},children:[!r&&(0,Y.jsxs)(Y.Fragment,{children:[(0,Y.jsx)(So,{children:(0,Y.jsx)(dta,{})}),(0,Y.jsx)(So,{children:(0,Y.jsx)($ea,{})}),(0,Y.jsx)(So,{children:(0,Y.jsx)(eta,{})}),(0,Y.jsx)"
+        }
+      },
+      {
+        "id": "error-store-esm",
+        "feature": "Crash screen and crash guard",
+        "found": true,
+        "file": "steamui/chunk~3126832f23.js",
+        "context": {
+          "file": "steamui/chunk~3126832f23.js",
+          "before": "et n=t.match(/(.*@)?(.*):(\\d+):(\\d+)/);if(!n)return t;if(n.length===5){let[t,r,i,o,s]=n,l=parseInt(o),u=parseInt(s);if(!isNaN(l)&&!isNaN(u))return[r,i,l,u]}return t}).filter(t=>!!t);return{identifier:u,identifierHash:await GenerateShortHash(u),message:[t.message,...p]}}var store,ErrorReportingStore=",
+          "match": "()=>(store||=new CErrorReportingStore,store)",
+          "after": ";async function GenerateShortHash(t){try{return(await GenerateSHA(t)).slice(0,16)}catch{return``}}function GetDefaultReportingInterval(){return 1e4}function PromiseWithResolvers(){let t,n;return{promise:new Promise((r,i)=>{t=r,n=i}),resolve:t,reject:n}}function SleepAsync(t){return new Promise(n=>se"
+        }
+      },
+      {
+        "id": "error-boundary",
+        "feature": "Crash screen and crash guard",
+        "found": true,
+        "file": "steamui/chunk~1fa4b8f2ff.js",
+        "context": {
+          "file": "steamui/chunk~1fa4b8f2ff.js",
+          "before": ":i,onResize:i,onLoad:a}:null}function Xn(e){return function(t){return(0,q.jsx)(J,{children:(0,q.jsx)(e,{...t})})}}function Zn(e){return(0,q.jsx)(q.Fragment,{children:U.Children.map(e.children,e=>(0,q.jsx)(J,{children:e}))})}var J=class extends U.Component{state={};constructor(e){super(e),this.state.",
+          "match": "lastErrorKey",
+          "after": "=e.errorKey}componentDidCatch(e,t){g().ReportError(e,{strComponentStack:t.componentStack||void 0}).then(e=>e&&this.setState({identifierHash:e.identifierHash})),this.setState({error:{error:e,info:t},lastErrorKey:this.props.errorKey})}Reset(){this.setState({error:void 0})}render(){let{children:e,fallb"
+        }
+      },
+      {
+        "id": "store-tab-count",
+        "feature": "Store tab counter",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": ":()=>cnn,RightBreakNarrow:()=>Rtn,RightBreakUltraNarrow:()=>Ltn,RightBreakUltraWide:()=>Btn,RightBreakWide:()=>ztn,ScrolledDown:()=>Xtn,Selected:()=>tnn,Show:()=>vnn,SortAndFilterButton:()=>Nnn,SortAndFilterContainer:()=>Mnn,Tab:()=>enn,TabBadge:()=>pnn,TabContents:()=>bnn,TabContentsScroll:()=>Snn,",
+          "match": "TabCount",
+          "after": ":()=>dnn,TabCountBadge:()=>mnn,TabDotBadge:()=>hnn,TabHeaderRowWrapper:()=>Ytn,TabIcon:()=>jnn,TabRow:()=>nnn,TabRowSpacer:()=>gnn,TabRowTabs:()=>rnn,TabTitle:()=>lnn,TabsRowScroll:()=>ann,contentPadding:()=>Ktn,default:()=>Pnn,\"duration-app-launch\":()=>Wtn,headerHeight:()=>`0`,narrowWidth:()=>Gtn})"
+        }
+      },
+      {
+        "id": "router-root",
+        "feature": "Router node (plugin pages, store, settings)",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "s(),o=D8.BAnyContextRenderingToasts(),s=this.m_Instance.GetShowingGlobalModal(),c=this.m_Instance.HeaderStore.GetForceHeaderAfterResume(),l=this.m_Instance.LocationPathName,u=this.m_Instance.BRouteMatch([Z.GamepadUI.AppRunning()]),d=this.m_Instance.BRouteMatch([Z.GamepadUI.Chat(),Z.Library.Root(),Z.",
+          "match": "Settings.Root()",
+          "after": ",Z.AppProperties.Root(),Z.GamepadUI.Zoo.Root()]),f=O7.currentGameListSelection,p=this.m_Instance.BRouteMatch(Z.Library.App.Root()),m=t?.display_status==1,h=t?.display_status==2,g=null;s?g=Ga.Opaque:this.m_Instance.BRouteMatch(Z.GamepadUI.Keyboard())?g=Ga.OverlayKeyboard:this.m_Instance.BRouteMatch(Z"
+        }
+      },
+      {
+        "id": "quick-access-tree",
+        "feature": "Quick Access tab",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "(O2,{appearance:v,visible:t,onClick:h,children:[(0,Y.jsx)(qL,{className:y,browser:i.GetBrowserView(),visible:n}),(0,Y.jsx)(vc,{ownerWindow:i.GetViewWindow(),children:Ml((0,Y.jsx)(qPi,{open:t,expanded:f,children:(0,Y.jsx)($Pi,{active:t,visible:n,expanded:f,showHeaderAndFooter:r,onFocusNavActivated:p,",
+          "match": "onFocusNavDeactivated",
+          "after": ":m,refModalManager:c,refContextMenuManager:u})}),i.GetRenderElement())})]})}),YPi=q.memo(function(e){let{active:t}=e,n=tn(t,100),[r,i]=q.useState(!1),a=t||r||n;d4t(a);let[o,s]=q.useState(!1);q.useEffect(()=>s(a),[a]);let c=Lo(Z.GamepadUI.AppRunning());R6(o&&!c,`QuickAccessMenuEmbedded`);let l=eN(),u"
+        }
+      },
+      {
+        "id": "navigation-trees",
+        "feature": "Plugin loading (findSP)",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": " of`:`node`} ${e.NavKey}`),t?e.BChildTakeFocus(Sc.AUTOFOCUS)||this.m_tree.TransferFocus(Sc.AUTOFOCUS,e):e.BTakeFocus(Sc.AUTOFOCUS)||this.m_tree.TakeFocus(Sc.AUTOFOCUS)}}},Eh=new eu(`FocusNavigation`).Debug,gFe=class{m_rootWindow;m_activeWindow;m_activeBrowserView;m_valueIsActive=Qt(!1);m_controller;",
+          "match": "m_rgGamepadNavigationTrees",
+          "after": "=[];m_LastActiveNavTree;m_LastActiveFocusNavTree;m_mapLastActiveNavTreesByWindow=new WeakMap;m_bMounted=!0;m_schDeferredActivate=new Xt;m_FocusChangedCallbacks=new Rn;m_NavTreeActivatedOrReactivatedCallbacks=new Rn;m_bIsGamepadInputSuppressed=!1;m_bVR=!1;m_fnGetNavTreeToActivateOverride;constructor("
+        }
+      },
+      {
+        "id": "app-ready",
+        "feature": "Panel start",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "[o.BrowserWindow]);q.useEffect(()=>{if(!Cn(o.BrowserWindow,`Browser.RegisterForGestureEvents`))return;let e=o.BrowserWindow.SteamClient.Browser.RegisterForGestureEvents(l);return()=>e.unregister()},[l,o.BrowserWindow]),q.useEffect(()=>{n(!1)},[]);let u=Jzi(),d=hn(),f=p8(),p=qzi(),m=x6();if(t||!G7().",
+          "match": "BFinishedInitBeforeLogin",
+          "after": "())return e.bPlayingStartupMovie?null:(0,Y.jsx)(WI,{background:`black`});if($.BIsShuttingDown()){let e=$.GetShutdownState();return(0,Y.jsx)(qRi,{eShutdownState:e.eShutdownState,eShutdownReason:e.eShutdownReason,appid:e.appid})}let h=Q.GetChordHintVisible(),g=U(`BasicUI`,`GamepadMode`,I5t,p,d.IN_VR&&"
+        }
+      },
+      {
+        "id": "error-blacklist",
+        "feature": "Crash guard",
+        "found": true,
+        "file": "steamui/chunk~3126832f23.js",
+        "context": {
+          "file": "steamui/chunk~3126832f23.js",
+          "before": "eReportingForDuration(t){this.PauseReporting(),this.m_pauseTimer=window.setTimeout(()=>this.ResumeReporting(),t)}PauseReporting(){this.m_bReportingPaused=!0,window.clearTimeout(this.m_pauseTimer)}ResumeReporting(){this.m_bReportingPaused=!1,window.clearTimeout(this.m_pauseTimer),this.ScheduleSend()}",
+          "match": "BIsBlacklisted",
+          "after": "(t){for(let n of t.message){let r=JSON.stringify(n);for(let n of g_rgBlacklistPatterns){let i=new RegExp(n);if(r.match(i))return console.warn(`Report`,t,`matched regex`,n),!0}}return!1}SendErrorReport(t){this.BIsBlacklisted(t)||(this.m_transport?this.QueueReport(t):this.m_rgErrorQueue.push(t))}Queue"
+        }
+      },
+      {
+        "id": "slider-field",
+        "feature": "@decky/ui SliderField",
+        "found": true,
+        "file": "steamui/chunk~1fa4b8f2ff.js",
+        "context": {
+          "file": "steamui/chunk~1fa4b8f2ff.js",
+          "before": "size:4})]})}),t&&(0,q.jsx)(`div`,{className:`DialogLabelExplainer`,children:t})]})})}};I([f],Da.prototype,`OnBackgroundClick`,null),I([f],Da.prototype,`OnInputFocus`,null),I([f],Da.prototype,`OnInputBlur`,null);var Oa=(e,t)=>``+(e==null?null:Number.parseFloat(e.toFixed(3)))+(t??``),ka=e=>{let t=wi(`",
+          "match": "SliderField`,",
+          "after": "Aa);return(0,q.jsx)(t,{...e})},Aa=class extends U.Component{m_flLastSetValue=null;constructor(e){super(e)}ClampValue(e){return e===void 0||isNaN(e)||e<this.props.min?this.props.min:e>this.props.max?this.props.max:e}BPropsValid(){return this.props.max>this.props.min}m_elSlider;m_rectSlider;OnMouseDow"
+        }
+      },
+      {
+        "id": "toggle-field",
+        "feature": "@decky/ui ToggleField",
+        "found": true,
+        "file": "steamui/chunk~1fa4b8f2ff.js",
+        "context": {
+          "file": "steamui/chunk~1fa4b8f2ff.js",
+          "before": ")(`div`,{className:`DialogRoundCheckboxField_InnerCircle`})})})}),this.props.label&&(0,q.jsxs)(`div`,{className:`DialogToggle_Label`,children:[(0,q.jsx)(`span`,{children:this.props.label}),this.props.tooltip&&(0,q.jsx)(xi,{tooltip:this.props.tooltip})]})]})}},ya=U.forwardRef(function(e,t){let n=wi(`",
+          "match": "ToggleField`,",
+          "after": "ba);return(0,q.jsx)(n,{ref:t,...e})}),ba=class extends ga{OnOffKeyDown(e){e.keyCode==37&&this.checked||e.keyCode==39&&!this.checked?(this.Toggle(),e.preventDefault(),e.stopPropagation()):this.KeyDown(e)}OnNewUIToggle(e){e!==this.checked&&this.Toggle()}render(){let e=`DialogToggleField _DialogInputCo"
+        }
+      },
+      {
+        "id": "toggle",
+        "feature": "@decky/ui Toggle",
+        "found": true,
+        "file": "steamui/chunk~1fa4b8f2ff.js",
+        "context": {
+          "file": "steamui/chunk~1fa4b8f2ff.js",
+          "before": ":1,notchCount:2,notchLabels:o?m:void 0,renderValue:f,notchTicksVisible:!1,...s})}var Zf=U.forwardRef(function(e,t){let{value:n,onChange:r,disabled:i,className:a,focusable:o,children:s,navRef:c,autoFocus:l,toggleRef:u,...d}=e,f=U.useCallback(()=>{if(!i&&r){let e=!n;r(e),mt.PlayNavSound(e?H.ToggleOn:H",
+          "match": ".ToggleOff)",
+          "after": "}},[i,r,n]);return U.useEffect(()=>{P(u,{toggle:f})},[u,f]),(0,q.jsxs)(st,{...d,autoFocus:l,noFocusRing:!0,className:V(a,Ms,{[vs]:!!i,[Ps]:!!n}),onClick:f,ref:t,navRef:c,focusable:o,role:`checkbox`,\"aria-checked\":!!n,children:[(0,q.jsx)(`div`,{className:Ns}),(0,q.jsx)(`div`,{className:Fs}),s]})});fu"
+        }
+      },
+      {
+        "id": "context-menu-create",
+        "feature": "@decky/ui showContextMenu",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "r=`nqwmpD9YyGM-`;function vVr(e){let{active:t,hideMenu:n,element:r,position:i,browserInfo:a,options:o={},refInstance:s,children:c}=e,l=fi().ownerWindow,[u,d]=q.useState(),f=q.useRef(void 0);return f.current||=new Soe,q.useLayoutEffect(()=>{if(t||o.bRetainOnHide){if(u)t&&u.Show();else{let e=f.current",
+          "match": ".CreateContextMenuInstance(",
+          "after": "(0,Y.jsx)(ea,{bForceDesktopPresentation:!0,children:c}),r,i?.x,i?.y,{...o,bForcePopup:!0,bStandalone:!0});e.SetOnHideCallback(()=>{n(),o.bRetainOnHide||(s.current=void 0,d(void 0))}),s.current=e,d(e)}}},[t,u]),q.useEffect(()=>{u&&u.SetPosition(i.x,i.y,o)},[u,i,o]),!t&&!o.bRetainOnHide?null:Ml((0,Y.j"
+        }
+      },
+      {
+        "id": "context-menu-manager",
+        "feature": "@decky/ui showContextMenu",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "[a]);let c=Lo(Z.GamepadUI.AppRunning());R6(o&&!c,`QuickAccessMenuEmbedded`);let l=eN(),u=q.useCallback(()=>{l.OnMenuDeactivated(MF.QuickAccess)},[l]),d=q.useCallback(()=>{l.ToggleSideMenu(MF.QuickAccess,!0)},[l]),f=FF(),p=f==NF.Friends,m=K(()=>jF.qamFriendsExpanded)&&p,h=JM().BrowserWindow,g=eFi(ua.",
+          "match": "GetContextMenuManagerFromWindow(",
+          "after": "h?.document.body)),_=m||g&&f==NF.VoiceChat,v=H5(),y=K(()=>sX.BKeyboardIMEVisible),b=U(kOi,AOi,c&&`nCn4C6x8X-Y-`,t&&o&&`K5gxAOC-Crk-`,_&&`Zvt57afU2Ro-`,v&&`-eJ3d4HHysw-`,y&&`_4Y4Jhq3oieA-`);return(0,Y.jsx)(`div`,{className:U(MOi,_&&`Zvt57afU2Ro-`),children:(0,Y.jsx)(`div`,{className:b,onAnimationStar"
+        }
+      },
+      {
+        "id": "modal",
+        "feature": "@decky/ui showModal",
+        "found": true,
+        "file": "steamui/chunk~8681f5c764.js",
+        "context": {
+          "file": "steamui/chunk~8681f5c764.js",
+          "before": "Y\";import{a as E,c as D,l as O,n as k,o as A,t as j}from\"./chunk~a292304e38.js?contenthash=B83VVlRN\";var M=e(S(),1),N=e(r()),P=e(t()),F=C();function I(e){let{active:t,children:n}=e,r=_()||d(window),i=u(),[a,o]=N.useState(null),[s,c]=N.useState(!1),l=N.useRef(void 0);if(N.useEffect(()=>{if(t){let e=r",
+          "match": ".ShowPortalModal()",
+          "after": ",t=e.OnElementReadyCallbacks.Register(o),n=e.OnModalActiveCallbacks.Register(c);return l.current=e.key,()=>{o(null),c(!1),e.Close(),t.Unregister(),n.Unregister()}}},[r,t]),!a||!t)return null;let f=n;return i&&(f=(0,F.jsx)(i,{active:s,modalKey:l.current,children:f})),P.createPortal(f,a)}var ee=`KWtRH"
+        }
+      }
+    ]
+  },
+  "beta": {
+    "version": "1798075442",
+    "file": "steamui_websrc_all.zip.vz.00b0b11579ce878e27a27dc610630a6382e86ee6_29512055",
+    "webhelper": "webkit_steamrt_steamrt64.zip.f703ab35812242ffb174ae6a2a6c03eeddf5a8ca",
+    "build": "esm",
+    "needles_id": "ed37458a59b2b7c8",
+    "needles": [
+      {
+        "id": "esm-module-deps",
+        "feature": "Module system (ES modules dependency list)",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "const ",
+          "match": "__vite__mapDeps",
+          "after": "=(i,m=__vite__mapDeps,d=(m.f||(m.f=[\"./chunk~10c934b72c.js?contenthash=DTb9pMUD\",\"./chunk~f025431ab0.js?contenthash=C8f2gWku\",\"./chunk~3126832f23.js?contenthash=C3XqriCa\",\"./chunk~ede3e357a2.js?contenthash=CyqZ0kW6\",\"./chunk~9302435e81.js?contenthash=DpC9ZrAj\",\"./library.js?contenthash=1Pmc5vJJ\",\"./"
+        }
+      },
+      {
+        "id": "react",
+        "feature": "React globals",
+        "found": true,
+        "file": "steamui/chunk~008c00a198.js",
+        "context": {
+          "file": "steamui/chunk~008c00a198.js",
+          "before": "ctive:u,refDiv:d}=x(r,o,s);return!r&&!u&&!a?null:(0,y.jsx)(`div`,{id:t,role:n,className:i,ref:d,style:l,inert:!r,children:c})}function x(e,t=`height`,n=250){let r=g.useRef(null),i=g.useRef(!0),[a,o]=g.useState(`idle`),[s,c]=g.useState(e?{}:{[t]:`0px`,overflow:`hidden`}),[l,u]=g.useState(e);return g.",
+          "match": "useLayoutEffect",
+          "after": "(()=>{i.current||o(`start`),e&&u(e)},[e]),g.useLayoutEffect(()=>(i.current=!1,()=>{i.current=!0}),[]),g.useLayoutEffect(()=>{let n=r.current,i=t==`height`?`scrollHeight`:`scrollWidth`,s=()=>{v.unstable_batchedUpdates(()=>{c(e?{}:{[t]:`0px`,overflow:`hidden`}),o(`idle`),u(e)})};if(a==`start`){let r=n"
+        }
+      },
+      {
+        "id": "route",
+        "feature": "Route component (plugin pages)",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "{r||(i?console.error(`Detected nested use of route tracking at \"${n}\". Ignoring double report.`):t_.ReportRouteMatch(n))},[n,i,r]),(0,Y.jsx)(fHt.Provider,{value:!0,children:t})}function Uk(e){let{children:t,...n}=e,r=e=>typeof t==`function`?t(e):t;return(0,Y.jsx)(Ua,{...n,children:e=>(0,Y.jsx)(pHt,{",
+          "match": "routePath:e.match?.path,",
+          "after": "disabled:!e.match,children:r(e)})})}function mHt(e){let t=hHt(),n=(0,q.useRef)(void 0);if(!n.current)try{n.current=$ue(t||{initialEntries:[e]})}catch(t){console.error(t),n.current=$ue({initialEntries:[e]})}let r=n.current;return gHt(r),r}function hHt(){return(0,q.useRef)(void 0).current}function gHt"
+        }
+      },
+      {
+        "id": "toast-renderer-esm",
+        "feature": "Toast renderer (notifications)",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "){return q.useCallback(t=>{let n=(0,Y.jsxs)(ea,{children:[(0,Y.jsx)(V,{onSelected:()=>SteamClient.WebChat.OpenURLInClient(e,0,!1),children:A(`#Overlay_FriendInviteToGame_Accept`)}),!1]});Zi(n,t)},[e])}function f4(e){let{className:t,group:n,...r}=e,i=ze(),a=dNi(e.group.eType);return a?(0,Y.jsx)(s6e,{",
+          "match": "controller:`notification`,method:",
+          "after": "uee(i),submethod:wte(e.location),children:(0,Y.jsx)(a,{className:t,group:n,...r})}):null}function p4(e,t){t.read||window.setTimeout(()=>T8.MarkItemRead(t.notification_id),0),e(null)}function Uji(){K(()=>{Oee(new Date().setHours(24,0,0,0)-new Date().getTime())})}function m4(e){let[t]=Y9(`b24HourClock"
+        }
+      },
+      {
+        "id": "toast-popup-class",
+        "feature": "Toast look (popup classes)",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "me:X2,children:[(0,Y.jsx)(`div`,{className:aAi,children:i}),(0,Y.jsxs)(`div`,{className:U(oAi,!c&&`ho1ru92H8AU-`),children:[(0,Y.jsx)(`span`,{className:U(Kki,sAi),children:e.icon}),a]})]})]})]})}var vAi=`vjeKRorxqWY-`,yAi=`UWjdKshdhD8-`,bAi=`RZ1644uUH-k-`,xAi=`_5LTIC-a3DVw-`,SAi=`BXKoUPp7c7k-`,CAi=`",
+          "match": "kg8VJS07NZk-",
+          "after": "`,wAi=`_8zZun04K77E-`,TAi=`rK6Z0uFfmRo-`;function Z2(e){let{onActivate:t,onDismiss:n,logo:r,icon:i,title:a,body:o,personaStatus:s,className:c,singleLineOnly:l,fullWidth:u,bodySuffix:d,bodySuffixToken:f}=e,p=G2(t,n);return d&&f&&(o=er(f,(0,Y.jsx)(`span`,{className:wAi,children:o}),(0,Y.jsx)(`span`,{c"
+        }
+      },
+      {
+        "id": "quick-access-menu",
+        "feature": "Quick Access tab",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "me(a)}),s=e.setTimeout(a,250);return()=>{e.cancelAnimationFrame(o),e.clearTimeout(s)}},[t,r]),(0,Y.jsx)(`div`,{ref:n,className:U(jOi,e.expanded&&`Zvt57afU2Ro-`,t&&r&&`K5gxAOC-Crk-`),children:e.children})}var JPi=q.memo(function(e){let{active:t}=e,n=tn(t,KPi),r=Lo(Z.GamepadUI.AppRunning());R6(n&&!r,`",
+          "match": "QuickAccessMenuBrowserView",
+          "after": "`);let i=GL({name:`QuickAccess`});CI(i?.GetRenderElement()?.ownerDocument.defaultView);let a=FF()==NF.Friends,o=K(()=>jF.qamFriendsExpanded)&&a,[s,c]=q.useState(null),[l,u]=q.useState(null),d=eFi(l??void 0),f=o||d,{fnOnFocusNavActivated:p,fnOnFocusNavDeactivated:m}=yOi(MF.QuickAccess,i,s??e.ModalMan"
+        }
+      },
+      {
+        "id": "quick-access-embedded",
+        "feature": "Quick Access tab",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "usNavActivated:p,onFocusNavDeactivated:m,refModalManager:c,refContextMenuManager:u})}),i.GetRenderElement())})]})}),YPi=q.memo(function(e){let{active:t}=e,n=tn(t,100),[r,i]=q.useState(!1),a=t||r||n;d4t(a);let[o,s]=q.useState(!1);q.useEffect(()=>s(a),[a]);let c=Lo(Z.GamepadUI.AppRunning());R6(o&&!c,`",
+          "match": "QuickAccessMenuEmbedded",
+          "after": "`);let l=eN(),u=q.useCallback(()=>{l.OnMenuDeactivated(MF.QuickAccess)},[l]),d=q.useCallback(()=>{l.ToggleSideMenu(MF.QuickAccess,!0)},[l]),f=FF(),p=f==NF.Friends,m=K(()=>jF.qamFriendsExpanded)&&p,h=JM().BrowserWindow,g=eFi(ua.GetContextMenuManagerFromWindow(h?.document.body)),_=m||g&&f==NF.VoiceCha"
+        }
+      },
+      {
+        "id": "focus-nav-controller",
+        "feature": "Plugin loading (findSP) and crash guard",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "nSourceSupportsFocus=Mee(this.m_navigationSource,e=>lc(e?.eActivationSourceType));m_bShowDebugFocusRing=Qt(!1);m_glyphInfo=Qt({nControllerType:4,nControllerStyle:100});m_bRestoringHistory=!1;m_nSystemKeyAppIDHint;m_fnSystemKeyContextResolver;m_fnGamepadEventUpdateBatcher=e=>e();constructor(){window.",
+          "match": "FocusNavController",
+          "after": "=this}Init(){this.m_bShowDebugFocusRing.Set(vFe())}CreateContext(e,t,n){let r=new gFe(this,e,t,n);return this.m_rgAllContexts.push(r),setTimeout(()=>this.m_ContextSetChangedCallbacks.Dispatch(),0),r}DestroyContext(e){un(this.m_rgAllContexts,e),this.m_ContextSetChangedCallbacks.Dispatch()}GetDefaultC"
+        }
+      },
+      {
+        "id": "panel-section-row-class",
+        "feature": "@decky/ui 5 class table (PanelSectionRow)",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "G9YQ-`,Ggt=`tFGUIVhiAFc-`,Kgt=`YIwb1-SU2Rg-`,qgt=`jkswSf39sAQ-`,Jgt=`kCAZczB6-44-`,Ygt=`_1y3n7lUHTew-`,Xgt=`_0ERsCKj3LeY-`,Zgt=`fF7a4xm-FS4-`,Qgt=`S0QDCtpygmk-`,$gt=`M7CnvxY-wpk-`,e_t=`TUd-z1ogJ2g-`,t_t=`c41dx2xfkBw-`,n_t=`orWvGW5rr8M-`,r_t=`cGtmpwuGgRg-`,i_t=`_9wgVBRkm6zw-`,a_t=`yBEtdT3lf6U-`,o_t=`",
+          "match": "_9JrFoR36S-s-",
+          "after": "`,s_t=`_1kAI3Rhcm7A-`,c_t=`cIYRXEVET-4-`,l_t=`QCa0sWFbKlk-`,u_t=`BgbrEBEsd6Y-`,d_t=`_2viJlu9cEvw-`,f_t=`oEjHw1q8Cb4-`,p_t=`l-rDYsOPUnQ-`,m_t=`ulFglWu9zwQ-`,h_t=`fxnJELGtGFs-`,g_t=`e4aBEVu0wVo-`,__t=`pABbpnhDLJU-`;function rC(e){let{title:t,children:n}=e;return(0,Y.jsxs)(`div`,{className:r_t,children"
+        }
+      },
+      {
+        "id": "dialog-field-class",
+        "feature": "@decky/ui 5 class table (gamepadDialogClasses.Field)",
+        "found": true,
+        "file": "steamui/chunk~1fa4b8f2ff.js",
+        "context": {
+          "file": "steamui/chunk~1fa4b8f2ff.js",
+          "before": "nPaste:this.OnPaste,onCut:this.OnCut})}};I([f],fs.prototype,`InternalOnInput`,null),I([f],fs.prototype,`OnKeyUp`,null),I([f],fs.prototype,`OnBlur`,null),I([f],fs.prototype,`OnClick`,null),I([f],fs.prototype,`OnPaste`,null),I([f],fs.prototype,`OnCut`,null);var ps=`lEqqqt0n--k-`,ms=`LfGMZCNzH20-`,hs=`",
+          "match": "kwxrGJQL5-4-",
+          "after": "`,gs=`VCubv9Yx4Q0-`,_s=`PZj-hOZa3Q8-`,vs=`tZJ0p3KkoMw-`,ys=`d9idqOcUtlU-`,bs=`BS96L19566Q-`,xs=`KCUAMncpiAg-`,Ss=`ApdBYSq-TZo-`,Cs=`_7IQ7dO6JJsQ-`,ws=`_4UYxIKgcQq4-`,Ts=`_92AC1lv53VI-`,Es=`P3v2mjrES6c-`,Ds=`S9g96mcfmi4-`,Os=`WZzEh-SQnS4-`,ks=`lLuNx2UE5xM-`,As=`_3voolpCtr6w-`,js=`UyZdvt4zZpI-`,Ms=`af"
+        }
+      },
+      {
+        "id": "vr-bar-button",
+        "feature": "VR dashboard button",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "HasFocus()||h.current?.closePopup())},[h]);return(0,Y.jsx)(z4,{refBarPopupHandle:p?g:void 0,popupContents:a,refButton:C,tooltip:r,onPopupVisibilityChange:s,children:(e,t)=>(0,Y.jsx)(B,{...c,className:U(`VRDashboardBarSmallButton`,W6t,m&&`HWXBFD3PQd4-`,(n||h.current?.BPopupOpen())&&U(`BjBtPsjbotc-`,`",
+          "match": "VRDashboardBarSmallButtonActive",
+          "after": "`),c.className),style:{...c.style,\"--bar-item-padding-pct\":S.toString()},focusable:m,focusRingSizeElementID:w,focusRingHasBorderRadius:!0,onGamepadDirection:ee,ref:e,navRef:t,onPointerDown:b,onActivate:m?v:void 0,onGamepadBlur:te,children:(0,Y.jsx)(`div`,{className:K6t,id:w,children:(0,Y.jsx)(`div`,"
+        }
+      },
+      {
+        "id": "vr-bar",
+        "feature": "VR dashboard button",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "ceExpanded:!0,showSearch:!o}):void 0}),n&&t&&!o&&(0,Y.jsx)(So,{children:(0,Y.jsx)(Eta,{onActivate:()=>i.Account()})})]})]})}),Pta=q.memo(function(e){jA();let t=ZM(),n=K7(),r=H9(),i=t.mode==XM.ControllerConfigurator&&t.forcedAppID!=0,a=IF(NF.VoiceChat),o=XPi(`dashboard-bar`),s=P5(16),c=o.filter(e=>e.",
+          "match": "vrLocation==`dashboard-bar`",
+          "after": "||!s).map(e=>(0,Y.jsx)(So,{children:(0,Y.jsx)(tta,{tab:e})},e.key));return(0,Y.jsxs)(P6.Provider,{value:{region:2},children:[!r&&(0,Y.jsxs)(Y.Fragment,{children:[(0,Y.jsx)(So,{children:(0,Y.jsx)(dta,{})}),(0,Y.jsx)(So,{children:(0,Y.jsx)($ea,{})}),(0,Y.jsx)(So,{children:(0,Y.jsx)(eta,{})}),(0,Y.jsx)"
+        }
+      },
+      {
+        "id": "error-store-esm",
+        "feature": "Crash screen and crash guard",
+        "found": true,
+        "file": "steamui/chunk~3126832f23.js",
+        "context": {
+          "file": "steamui/chunk~3126832f23.js",
+          "before": "et n=t.match(/(.*@)?(.*):(\\d+):(\\d+)/);if(!n)return t;if(n.length===5){let[t,r,i,o,s]=n,l=parseInt(o),u=parseInt(s);if(!isNaN(l)&&!isNaN(u))return[r,i,l,u]}return t}).filter(t=>!!t);return{identifier:u,identifierHash:await GenerateShortHash(u),message:[t.message,...p]}}var store,ErrorReportingStore=",
+          "match": "()=>(store||=new CErrorReportingStore,store)",
+          "after": ";async function GenerateShortHash(t){try{return(await GenerateSHA(t)).slice(0,16)}catch{return``}}function GetDefaultReportingInterval(){return 1e4}function PromiseWithResolvers(){let t,n;return{promise:new Promise((r,i)=>{t=r,n=i}),resolve:t,reject:n}}function SleepAsync(t){return new Promise(n=>se"
+        }
+      },
+      {
+        "id": "error-boundary",
+        "feature": "Crash screen and crash guard",
+        "found": true,
+        "file": "steamui/chunk~1fa4b8f2ff.js",
+        "context": {
+          "file": "steamui/chunk~1fa4b8f2ff.js",
+          "before": ":i,onResize:i,onLoad:a}:null}function Xn(e){return function(t){return(0,q.jsx)(J,{children:(0,q.jsx)(e,{...t})})}}function Zn(e){return(0,q.jsx)(q.Fragment,{children:U.Children.map(e.children,e=>(0,q.jsx)(J,{children:e}))})}var J=class extends U.Component{state={};constructor(e){super(e),this.state.",
+          "match": "lastErrorKey",
+          "after": "=e.errorKey}componentDidCatch(e,t){g().ReportError(e,{strComponentStack:t.componentStack||void 0}).then(e=>e&&this.setState({identifierHash:e.identifierHash})),this.setState({error:{error:e,info:t},lastErrorKey:this.props.errorKey})}Reset(){this.setState({error:void 0})}render(){let{children:e,fallb"
+        }
+      },
+      {
+        "id": "store-tab-count",
+        "feature": "Store tab counter",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": ":()=>cnn,RightBreakNarrow:()=>Rtn,RightBreakUltraNarrow:()=>Ltn,RightBreakUltraWide:()=>Btn,RightBreakWide:()=>ztn,ScrolledDown:()=>Xtn,Selected:()=>tnn,Show:()=>vnn,SortAndFilterButton:()=>Nnn,SortAndFilterContainer:()=>Mnn,Tab:()=>enn,TabBadge:()=>pnn,TabContents:()=>bnn,TabContentsScroll:()=>Snn,",
+          "match": "TabCount",
+          "after": ":()=>dnn,TabCountBadge:()=>mnn,TabDotBadge:()=>hnn,TabHeaderRowWrapper:()=>Ytn,TabIcon:()=>jnn,TabRow:()=>nnn,TabRowSpacer:()=>gnn,TabRowTabs:()=>rnn,TabTitle:()=>lnn,TabsRowScroll:()=>ann,contentPadding:()=>Ktn,default:()=>Pnn,\"duration-app-launch\":()=>Wtn,headerHeight:()=>`0`,narrowWidth:()=>Gtn})"
+        }
+      },
+      {
+        "id": "router-root",
+        "feature": "Router node (plugin pages, store, settings)",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "s(),o=D8.BAnyContextRenderingToasts(),s=this.m_Instance.GetShowingGlobalModal(),c=this.m_Instance.HeaderStore.GetForceHeaderAfterResume(),l=this.m_Instance.LocationPathName,u=this.m_Instance.BRouteMatch([Z.GamepadUI.AppRunning()]),d=this.m_Instance.BRouteMatch([Z.GamepadUI.Chat(),Z.Library.Root(),Z.",
+          "match": "Settings.Root()",
+          "after": ",Z.AppProperties.Root(),Z.GamepadUI.Zoo.Root()]),f=O7.currentGameListSelection,p=this.m_Instance.BRouteMatch(Z.Library.App.Root()),m=t?.display_status==1,h=t?.display_status==2,g=null;s?g=Ga.Opaque:this.m_Instance.BRouteMatch(Z.GamepadUI.Keyboard())?g=Ga.OverlayKeyboard:this.m_Instance.BRouteMatch(Z"
+        }
+      },
+      {
+        "id": "quick-access-tree",
+        "feature": "Quick Access tab",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "(O2,{appearance:v,visible:t,onClick:h,children:[(0,Y.jsx)(qL,{className:y,browser:i.GetBrowserView(),visible:n}),(0,Y.jsx)(vc,{ownerWindow:i.GetViewWindow(),children:Ml((0,Y.jsx)(qPi,{open:t,expanded:f,children:(0,Y.jsx)($Pi,{active:t,visible:n,expanded:f,showHeaderAndFooter:r,onFocusNavActivated:p,",
+          "match": "onFocusNavDeactivated",
+          "after": ":m,refModalManager:c,refContextMenuManager:u})}),i.GetRenderElement())})]})}),YPi=q.memo(function(e){let{active:t}=e,n=tn(t,100),[r,i]=q.useState(!1),a=t||r||n;d4t(a);let[o,s]=q.useState(!1);q.useEffect(()=>s(a),[a]);let c=Lo(Z.GamepadUI.AppRunning());R6(o&&!c,`QuickAccessMenuEmbedded`);let l=eN(),u"
+        }
+      },
+      {
+        "id": "navigation-trees",
+        "feature": "Plugin loading (findSP)",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": " of`:`node`} ${e.NavKey}`),t?e.BChildTakeFocus(Sc.AUTOFOCUS)||this.m_tree.TransferFocus(Sc.AUTOFOCUS,e):e.BTakeFocus(Sc.AUTOFOCUS)||this.m_tree.TakeFocus(Sc.AUTOFOCUS)}}},Eh=new eu(`FocusNavigation`).Debug,gFe=class{m_rootWindow;m_activeWindow;m_activeBrowserView;m_valueIsActive=Qt(!1);m_controller;",
+          "match": "m_rgGamepadNavigationTrees",
+          "after": "=[];m_LastActiveNavTree;m_LastActiveFocusNavTree;m_mapLastActiveNavTreesByWindow=new WeakMap;m_bMounted=!0;m_schDeferredActivate=new Xt;m_FocusChangedCallbacks=new Rn;m_NavTreeActivatedOrReactivatedCallbacks=new Rn;m_bIsGamepadInputSuppressed=!1;m_bVR=!1;m_fnGetNavTreeToActivateOverride;constructor("
+        }
+      },
+      {
+        "id": "app-ready",
+        "feature": "Panel start",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "[o.BrowserWindow]);q.useEffect(()=>{if(!Cn(o.BrowserWindow,`Browser.RegisterForGestureEvents`))return;let e=o.BrowserWindow.SteamClient.Browser.RegisterForGestureEvents(l);return()=>e.unregister()},[l,o.BrowserWindow]),q.useEffect(()=>{n(!1)},[]);let u=Jzi(),d=hn(),f=p8(),p=qzi(),m=x6();if(t||!G7().",
+          "match": "BFinishedInitBeforeLogin",
+          "after": "())return e.bPlayingStartupMovie?null:(0,Y.jsx)(WI,{background:`black`});if($.BIsShuttingDown()){let e=$.GetShutdownState();return(0,Y.jsx)(qRi,{eShutdownState:e.eShutdownState,eShutdownReason:e.eShutdownReason,appid:e.appid})}let h=Q.GetChordHintVisible(),g=U(`BasicUI`,`GamepadMode`,I5t,p,d.IN_VR&&"
+        }
+      },
+      {
+        "id": "error-blacklist",
+        "feature": "Crash guard",
+        "found": true,
+        "file": "steamui/chunk~3126832f23.js",
+        "context": {
+          "file": "steamui/chunk~3126832f23.js",
+          "before": "eReportingForDuration(t){this.PauseReporting(),this.m_pauseTimer=window.setTimeout(()=>this.ResumeReporting(),t)}PauseReporting(){this.m_bReportingPaused=!0,window.clearTimeout(this.m_pauseTimer)}ResumeReporting(){this.m_bReportingPaused=!1,window.clearTimeout(this.m_pauseTimer),this.ScheduleSend()}",
+          "match": "BIsBlacklisted",
+          "after": "(t){for(let n of t.message){let r=JSON.stringify(n);for(let n of g_rgBlacklistPatterns){let i=new RegExp(n);if(r.match(i))return console.warn(`Report`,t,`matched regex`,n),!0}}return!1}SendErrorReport(t){this.BIsBlacklisted(t)||(this.m_transport?this.QueueReport(t):this.m_rgErrorQueue.push(t))}Queue"
+        }
+      },
+      {
+        "id": "slider-field",
+        "feature": "@decky/ui SliderField",
+        "found": true,
+        "file": "steamui/chunk~1fa4b8f2ff.js",
+        "context": {
+          "file": "steamui/chunk~1fa4b8f2ff.js",
+          "before": "size:4})]})}),t&&(0,q.jsx)(`div`,{className:`DialogLabelExplainer`,children:t})]})})}};I([f],Da.prototype,`OnBackgroundClick`,null),I([f],Da.prototype,`OnInputFocus`,null),I([f],Da.prototype,`OnInputBlur`,null);var Oa=(e,t)=>``+(e==null?null:Number.parseFloat(e.toFixed(3)))+(t??``),ka=e=>{let t=wi(`",
+          "match": "SliderField`,",
+          "after": "Aa);return(0,q.jsx)(t,{...e})},Aa=class extends U.Component{m_flLastSetValue=null;constructor(e){super(e)}ClampValue(e){return e===void 0||isNaN(e)||e<this.props.min?this.props.min:e>this.props.max?this.props.max:e}BPropsValid(){return this.props.max>this.props.min}m_elSlider;m_rectSlider;OnMouseDow"
+        }
+      },
+      {
+        "id": "toggle-field",
+        "feature": "@decky/ui ToggleField",
+        "found": true,
+        "file": "steamui/chunk~1fa4b8f2ff.js",
+        "context": {
+          "file": "steamui/chunk~1fa4b8f2ff.js",
+          "before": ")(`div`,{className:`DialogRoundCheckboxField_InnerCircle`})})})}),this.props.label&&(0,q.jsxs)(`div`,{className:`DialogToggle_Label`,children:[(0,q.jsx)(`span`,{children:this.props.label}),this.props.tooltip&&(0,q.jsx)(xi,{tooltip:this.props.tooltip})]})]})}},ya=U.forwardRef(function(e,t){let n=wi(`",
+          "match": "ToggleField`,",
+          "after": "ba);return(0,q.jsx)(n,{ref:t,...e})}),ba=class extends ga{OnOffKeyDown(e){e.keyCode==37&&this.checked||e.keyCode==39&&!this.checked?(this.Toggle(),e.preventDefault(),e.stopPropagation()):this.KeyDown(e)}OnNewUIToggle(e){e!==this.checked&&this.Toggle()}render(){let e=`DialogToggleField _DialogInputCo"
+        }
+      },
+      {
+        "id": "toggle",
+        "feature": "@decky/ui Toggle",
+        "found": true,
+        "file": "steamui/chunk~1fa4b8f2ff.js",
+        "context": {
+          "file": "steamui/chunk~1fa4b8f2ff.js",
+          "before": ":1,notchCount:2,notchLabels:o?m:void 0,renderValue:f,notchTicksVisible:!1,...s})}var Zf=U.forwardRef(function(e,t){let{value:n,onChange:r,disabled:i,className:a,focusable:o,children:s,navRef:c,autoFocus:l,toggleRef:u,...d}=e,f=U.useCallback(()=>{if(!i&&r){let e=!n;r(e),mt.PlayNavSound(e?H.ToggleOn:H",
+          "match": ".ToggleOff)",
+          "after": "}},[i,r,n]);return U.useEffect(()=>{P(u,{toggle:f})},[u,f]),(0,q.jsxs)(st,{...d,autoFocus:l,noFocusRing:!0,className:V(a,Ms,{[vs]:!!i,[Ps]:!!n}),onClick:f,ref:t,navRef:c,focusable:o,role:`checkbox`,\"aria-checked\":!!n,children:[(0,q.jsx)(`div`,{className:Ns}),(0,q.jsx)(`div`,{className:Fs}),s]})});fu"
+        }
+      },
+      {
+        "id": "context-menu-create",
+        "feature": "@decky/ui showContextMenu",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "r=`nqwmpD9YyGM-`;function vVr(e){let{active:t,hideMenu:n,element:r,position:i,browserInfo:a,options:o={},refInstance:s,children:c}=e,l=fi().ownerWindow,[u,d]=q.useState(),f=q.useRef(void 0);return f.current||=new Soe,q.useLayoutEffect(()=>{if(t||o.bRetainOnHide){if(u)t&&u.Show();else{let e=f.current",
+          "match": ".CreateContextMenuInstance(",
+          "after": "(0,Y.jsx)(ea,{bForceDesktopPresentation:!0,children:c}),r,i?.x,i?.y,{...o,bForcePopup:!0,bStandalone:!0});e.SetOnHideCallback(()=>{n(),o.bRetainOnHide||(s.current=void 0,d(void 0))}),s.current=e,d(e)}}},[t,u]),q.useEffect(()=>{u&&u.SetPosition(i.x,i.y,o)},[u,i,o]),!t&&!o.bRetainOnHide?null:Ml((0,Y.j"
+        }
+      },
+      {
+        "id": "context-menu-manager",
+        "feature": "@decky/ui showContextMenu",
+        "found": true,
+        "file": "steamui/chunk~5ad53110ba.js",
+        "context": {
+          "file": "steamui/chunk~5ad53110ba.js",
+          "before": "[a]);let c=Lo(Z.GamepadUI.AppRunning());R6(o&&!c,`QuickAccessMenuEmbedded`);let l=eN(),u=q.useCallback(()=>{l.OnMenuDeactivated(MF.QuickAccess)},[l]),d=q.useCallback(()=>{l.ToggleSideMenu(MF.QuickAccess,!0)},[l]),f=FF(),p=f==NF.Friends,m=K(()=>jF.qamFriendsExpanded)&&p,h=JM().BrowserWindow,g=eFi(ua.",
+          "match": "GetContextMenuManagerFromWindow(",
+          "after": "h?.document.body)),_=m||g&&f==NF.VoiceChat,v=H5(),y=K(()=>sX.BKeyboardIMEVisible),b=U(kOi,AOi,c&&`nCn4C6x8X-Y-`,t&&o&&`K5gxAOC-Crk-`,_&&`Zvt57afU2Ro-`,v&&`-eJ3d4HHysw-`,y&&`_4Y4Jhq3oieA-`);return(0,Y.jsx)(`div`,{className:U(MOi,_&&`Zvt57afU2Ro-`),children:(0,Y.jsx)(`div`,{className:b,onAnimationStar"
+        }
+      },
+      {
+        "id": "modal",
+        "feature": "@decky/ui showModal",
+        "found": true,
+        "file": "steamui/chunk~8681f5c764.js",
+        "context": {
+          "file": "steamui/chunk~8681f5c764.js",
+          "before": "W\";import{a as E,c as D,l as O,n as k,o as A,t as j}from\"./chunk~a292304e38.js?contenthash=_h5met9T\";var M=e(S(),1),N=e(r()),P=e(t()),F=C();function I(e){let{active:t,children:n}=e,r=_()||d(window),i=u(),[a,o]=N.useState(null),[s,c]=N.useState(!1),l=N.useRef(void 0);if(N.useEffect(()=>{if(t){let e=r",
+          "match": ".ShowPortalModal()",
+          "after": ",t=e.OnElementReadyCallbacks.Register(o),n=e.OnModalActiveCallbacks.Register(c);return l.current=e.key,()=>{o(null),c(!1),e.Close(),t.Unregister(),n.Unregister()}}},[r,t]),!a||!t)return null;let f=n;return i&&(f=(0,F.jsx)(i,{active:s,modalKey:l.current,children:f})),P.createPortal(f,a)}var ee=`KWtRH"
+        }
+      }
+    ]
+  },
+  "upstream": {
+    "SteamDeckHomebrew/decky-loader": {
+      "default": "main",
+      "branches": {
+        "aa/desktop-routerhook": "7e1406c0bf0302dbaa4f52a10b2acc8abb454493",
+        "aa/dfl-bump/jul2025": "faf597b817599c6125a0b80f422b5e4f246e6187",
+        "aa/dfl-bump-fix-modalroot-july2025": "6c99d3edde83aab2839ae51cefa7d19b76aa66ef",
+        "aa/esmodule-steam": "2622af06ea93704b3a1a56b71dc08f0a1afd926c",
+        "aa/fix-beta-june2026": "24823febf8aa94f7229b6d602f3dab9f7fb721c8",
+        "aa/fix-beta-nov2025": "c09502a2fae602f34c7059282c50228236739da0",
+        "aa/fix-beta-sep-2026": "2654c27d664323b045949e526468ea8f51f3a7d4",
+        "aa/fix-updater-reload": "65d79ea9ad7dddb4c14b459e863d486e31a69404",
+        "aa/menu-hook-api": "0e5d991c8d33cedea636640c519c8f04b956b37c",
+        "aa/new-hooks": "b3a5f9659f5744327103e28d1f9f53f393f23b6d",
+        "aa/new-update-api": "f825ffa3c031626036cafc61e3ed52c37b086542",
+        "aa/pyinstaller-more-deps": "5314031239b7d08c0e8a91d3bdf7d7f04aec6c8b",
+        "aa/react19": "bc146b03490f9867a87dde33711b4f66ce15199b",
+        "aa/type-cleanup-py": "064c897c8635d1b6fd7c79fd155892a002bb00bf",
+        "aa/v4-work": "f8682eb26fb23c9bed3c4a509d2b90eb582805f3",
+        "aa/websockets": "d71fb7935be69ef04c3d2bbc7ae270d326345b1e",
+        "backend-reloads": "3a927084b0c6bb395955e5f314ff5cc1c1800f4f",
+        "beebles/icon-error-boundary": "6ff704512ccf2b2a3e13166d17bff4febf414034",
+        "beebls/motd": "86d01db2b9416cf0d91b7396af07e7029ae98140",
+        "beebls/motd-backup": "2384f6c40ec26724199a9e9f05efa6ed02296bbc",
+        "legacy": "e6cc4bba5c1874d1111b1b207fc8df210385b0ae",
+        "main": "545d74165458e75274fc199b61c894d53d6ca62f",
+        "marios8543/async-plugin-method-requests": "5a633fdd8284dd1a2b6f3c95806f033ef4a4becf",
+        "marios8543/custom-backends": "2a343037d733e4d63c8cc6cd4b642260bc2d25b9",
+        "marios8543/log-viewer": "6b7f842233534a11ae3878d5fe843761dda7692a",
+        "marios8543/plugin-disable": "968c8b113c4ec52d121520aac7879a31c2856446",
+        "optimise-filepickerls-util": "82397cc5d10accf703e3ce6349a18adbc507cb75",
+        "plugin-backend-language-independent": "70821ee47b74eb50f70bd085b4fc88b316b1c042",
+        "python-lint-format-test": "f1db083749816ec0eff2a18e49119c520e04974a",
+        "sims/fix-backend-socket-concurrent-use": "704325623238beb0137377d12388d09251737e74",
+        "sims/fix-uninstall-id-keyerror": "399446ba70b0f1544df56695bb387a248ee0209a",
+        "sims/fix-windows-v2.12.3": "5a114e77bcd6b7ab26c79119fe1b40aae6c7281a",
+        "sims/pyinstaller-misuse-fix": "9c04fab3fd962ec6fbf4eea970892b8501103010",
+        "sims/steam-update-28-03-24": "85467e8b22ba68fde427fac41dff9379b8538907",
+        "train/aiohttp-bump": "bfd09520f9229b612d3d7a9ac81f03e61a29b852",
+        "update-ci-actions": "132d6bfc8679e9482c0b26f10bfefd32cc97f407",
+        "v2": "785ef02b7c76108148b12898ce5753e954759efe",
+        "v4-dev": "f8682eb26fb23c9bed3c4a509d2b90eb582805f3"
+      },
+      "tags": [
+        "v1.0.0",
+        "v1.1.0",
+        "v1.2.0",
+        "v1.2.1",
+        "v1.2.2",
+        "v1.3",
+        "v1.3.1",
+        "v2.0.0-pre",
+        "v2.0.1",
+        "v2.0.2",
+        "v2.0.4-0dbdb4a-pre",
+        "v2.0.4-103d43e-pre",
+        "v2.0.4-198591d-pre",
+        "v2.0.4-2004bde-pre",
+        "v2.0.4-28b9196-pre",
+        "v2.0.4-52dded8-pre",
+        "v2.0.4-6404087-pre",
+        "v2.0.4-66c4a7e-pre",
+        "v2.0.4-67426af-pre",
+        "v2.0.4-6bc8a4f-pre",
+        "v2.0.4-6e88c7c-pre",
+        "v2.0.4-a5671e1-pre",
+        "v2.0.4-ab6ec98-pre",
+        "v2.0.4-afb2c7c-pre",
+        "v2.0.4-c9bf8d3-pre",
+        "v2.0.4-e6dd1c2-pre",
+        "v2.0.4-f015e00-pre",
+        "v2.0.4-pre",
+        "v2.0.4-zzzzzzz-pre",
+        "v2.0.5-pre.1",
+        "v2.0.5-pre.3",
+        "v2.0.5-pre.4",
+        "v2.0.5-pre.5",
+        "v2.0.5-pre.6",
+        "v2.0.5-pre.7",
+        "v2.0.5-pre.8",
+        "v2.0.5-pre.9",
+        "v2.0.5-pre10",
+        "v2.0.5-pre11",
+        "v2.0.5-pre12",
+        "v2.0.5-pre13",
+        "v2.0.5-pre14",
+        "v2.0.5-pre15",
+        "v2.0.5-pre16",
+        "v2.0.5-pre17",
+        "v2.0.5-pre18",
+        "v2.0.5-pre19",
+        "v2.0.5-pre20",
+        "v2.1.0-pre1",
+        "v2.1.0-pre2",
+        "v2.1.0-pre3",
+        "v2.1.0-pre4",
+        "v2.1.0-pre5",
+        "v2.1.0-pre6",
+        "v2.1.1",
+        "v2.10.0",
+        "v2.10.0-pre1",
+        "v2.10.0-pre2",
+        "v2.10.1",
+        "v2.10.10",
+        "v2.10.10-pre1",
+        "v2.10.10-pre2",
+        "v2.10.11-pre1",
+        "v2.10.12-pre1",
+        "v2.10.13-pre1",
+        "v2.10.14",
+        "v2.10.14-pre1",
+        "v2.10.15-pre1",
+        "v2.10.15-pre2",
+        "v2.10.16",
+        "v2.10.16-pre1",
+        "v2.10.2-pre1",
+        "v2.10.3",
+        "v2.10.3-pre1",
+        "v2.10.3-pre2",
+        "v2.10.4",
+        "v2.10.4-pre1",
+        "v2.10.4-pre2",
+        "v2.10.4-pre3",
+        "v2.10.4-pre4",
+        "v2.10.4-pre5",
+        "v2.10.4-pre6",
+        "v2.10.4-pre7",
+        "v2.10.5",
+        "v2.10.5-pre1",
+        "v2.10.5-pre2",
+        "v2.10.6-pre1",
+        "v2.10.7-pre1",
+        "v2.10.8-pre1",
+        "v2.10.9-pre1",
+        "v2.11.0-pre1",
+        "v2.11.0-pre2",
+        "v2.11.0-pre3",
+        "v2.11.1",
+        "v2.11.1-pre1",
+        "v2.12.0",
+        "v2.12.0-pre1",
+        "v2.12.1-pre1",
+        "v2.12.2-pre1",
+        "v2.12.3",
+        "v2.12.4-pre1",
+        "v2.2.0-pre1",
+        "v2.2.1",
+        "v2.2.2-pre1",
+        "v2.2.2-pre2",
+        "v2.2.2-pre3",
+        "v2.2.3",
+        "v2.2.3-pre1",
+        "v2.2.4-pre1",
+        "v2.2.5-pre1",
+        "v2.2.6-pre1",
+        "v2.2.7",
+        "v2.2.7-pre1",
+        "v2.3.0-pre1",
+        "v2.3.0-pre2",
+        "v2.3.0-pre3",
+        "v2.3.0-pre4",
+        "v2.3.1-pre1",
+        "v2.3.1-pre2",
+        "v2.3.1-pre3",
+        "v2.3.2-pre1",
+        "v2.4.0-pre1",
+        "v2.4.1",
+        "v2.4.1-pre1",
+        "v2.4.1-pre2",
+        "v2.4.1-pre3",
+        "v2.4.10-pre1",
+        "v2.4.11-pre1",
+        "v2.4.12-pre1",
+        "v2.4.13-pre1",
+        "v2.4.14-pre1",
+        "v2.4.15",
+        "v2.4.2-pre1",
+        "v2.4.3",
+        "v2.4.4-pre1",
+        "v2.4.5",
+        "v2.4.6-pre1",
+        "v2.4.6-pre2",
+        "v2.4.6-pre3",
+        "v2.4.6-pre4",
+        "v2.4.6-pre5",
+        "v2.4.7-pre1",
+        "v2.4.8",
+        "v2.4.9-pre1",
+        "v2.5.0-pre1",
+        "v2.5.1",
+        "v2.5.2",
+        "v2.5.2-pre1",
+        "v2.5.3-pre1",
+        "v2.5.3-pre2",
+        "v2.5.3-pre3",
+        "v2.5.4",
+        "v2.5.4-pre1",
+        "v2.6.0-pre1",
+        "v2.6.1",
+        "v2.6.1-pre1",
+        "v2.6.1-pre2",
+        "v2.6.2",
+        "v2.6.3",
+        "v2.6.3-pre1",
+        "v2.6.3-pre2",
+        "v2.6.3-pre3",
+        "v2.6.3-pre4",
+        "v2.6.4",
+        "v2.6.5-pre1",
+        "v2.6.5-pre2",
+        "v2.7.0",
+        "v2.7.0-pre1",
+        "v2.7.1-pre1",
+        "v2.7.2-pre1",
+        "v2.7.2-pre2",
+        "v2.7.3-pre1",
+        "v2.7.3-pre2",
+        "v2.7.4",
+        "v2.8.0-pre1",
+        "v2.8.0-pre2",
+        "v2.8.0-pre3",
+        "v2.8.1-pre1",
+        "v2.8.2",
+        "v2.8.2-pre1",
+        "v2.9.0-pre1",
+        "v2.9.1-pre1",
+        "v2.9.1-pre2",
+        "v3.0.0",
+        "v3.0.0-pre1",
+        "v3.0.0-pre10",
+        "v3.0.0-pre11",
+        "v3.0.0-pre12",
+        "v3.0.0-pre13",
+        "v3.0.0-pre14",
+        "v3.0.0-pre2",
+        "v3.0.0-pre3",
+        "v3.0.0-pre4",
+        "v3.0.0-pre5",
+        "v3.0.0-pre6",
+        "v3.0.0-pre7",
+        "v3.0.0-pre8",
+        "v3.0.0-pre9",
+        "v3.0.1",
+        "v3.0.1-pre1",
+        "v3.0.1-pre2",
+        "v3.0.1-pre3",
+        "v3.0.2-pre1",
+        "v3.0.2-pre2",
+        "v3.0.2-pre3",
+        "v3.0.3-pre1",
+        "v3.0.4",
+        "v3.0.4-pre1",
+        "v3.0.5",
+        "v3.0.5-pre1",
+        "v3.1.0-pre1",
+        "v3.1.1-pre1",
+        "v3.1.10",
+        "v3.1.11",
+        "v3.1.11-pre1",
+        "v3.1.2-pre1",
+        "v3.1.3",
+        "v3.1.3-pre1",
+        "v3.1.3-pre2",
+        "v3.1.4-pre1",
+        "v3.1.5",
+        "v3.1.5-pre1",
+        "v3.1.6",
+        "v3.1.6-pre1",
+        "v3.1.7-pre1",
+        "v3.1.8-pre1",
+        "v3.1.9",
+        "v3.1.9-pre1",
+        "v3.2.0",
+        "v3.2.0-pre1",
+        "v3.2.1",
+        "v3.2.1-pre1",
+        "v3.2.10",
+        "v3.2.10-pre1",
+        "v3.2.2",
+        "v3.2.2-pre1",
+        "v3.2.2-pre2",
+        "v3.2.2-pre3",
+        "v3.2.3",
+        "v3.2.4",
+        "v3.2.4-pre1",
+        "v3.2.5-pre1",
+        "v3.2.6",
+        "v3.2.6-pre1",
+        "v3.2.7-pre1",
+        "v3.2.8",
+        "v3.2.8-pre1",
+        "v3.2.9",
+        "v3.2.9-pre1",
+        "v3.3.0",
+        "v3.3.0-pre1",
+        "v3.3.1",
+        "v3.3.1-pre1",
+        "v4.0.0",
+        "v4.0.0-pre1",
+        "v4.0.0-pre2",
+        "v4.0.1-pre1",
+        "v4.0.1-pre2",
+        "v4.0.2-pre1"
+      ],
+      "pulls": {
+        "1026": {
+          "sha": "94e63e1c7f2f7019a65b1a32db69eec5843def78",
+          "title": "Openrc improvements",
+          "user": "T1erno"
+        },
+        "1016": {
+          "sha": "71e2e6882203d8ba7dab21b9050cb88a75dc880c",
+          "title": "Feat validate sha256 from GitHub",
+          "user": "RodoMa92"
+        },
+        "987": {
+          "sha": "4c8b4b01e4fdaadd3d87be56b127e054ae4c795a",
+          "title": "fix: stage plugin updates before replacing installed version",
+          "user": "nukeador"
+        },
+        "986": {
+          "sha": "4c1ed746541b404e214ff12a031186278b9a4a3f",
+          "title": "fix: don't block plugin installs on download count",
+          "user": "nukeador"
+        },
+        "951": {
+          "sha": "c9f0828760099dc10020315e050828d31b9965c7",
+          "title": "File picker frontend accommodates blank/null starting path more gracefully",
+          "user": "DoomTay"
+        },
+        "900": {
+          "sha": "a10b08576b43f88e433f9353f19e1b3f3c85d9c4",
+          "title": "Disable live reload by default",
+          "user": "alex-musick"
+        },
+        "897": {
+          "sha": "6640cc38416ca5359e6b529751f60b6a9766dafb",
+          "title": "fix: add trust_env to use proxy",
+          "user": "morigs"
+        },
+        "889": {
+          "sha": "61526d7b26652acece5875e46b1b35067265f50c",
+          "title": "Add native option to generate plugin test reports",
+          "user": "sebet"
+        },
+        "703": {
+          "sha": "86d01db2b9416cf0d91b7396af07e7029ae98140",
+          "title": "feat: Add announcements system",
+          "user": "beebls"
+        },
+        "680": {
+          "sha": "fec1700f144609114092b16f78c4f811f5c12ffc",
+          "title": "[Rebase] Implement localized store",
+          "user": "RodoMa92"
+        }
+      }
+    },
+    "SteamDeckHomebrew/decky-frontend-lib": {
+      "default": "main",
+      "branches": {
+        "aa/menu-hook-api": "d6e399fa462d8d9d1c19eab9ea70b01413f83df5",
+        "aa/patcher": "b94a5956594da21379bb32b4bb0ee0756db3525e",
+        "file_picker_call": "21fddeaf03fb9c0f3eda933439a2eccb91bfc4a3",
+        "globals-work": "39fdde948145d9d7f80559a023ea6f3e03b7796f",
+        "main": "2e6689eb6696f44aca31995263c25209e30e2e85",
+        "v3": "e4f2fb5fd237a4a29eea3fab117d5bd4e555a7d5"
+      },
+      "tags": [
+        "0.0.4",
+        "0.0.5",
+        "v0.0.3",
+        "v0.0.4",
+        "v0.0.5",
+        "v0.0.6",
+        "v0.1.0",
+        "v0.10.0",
+        "v0.10.1",
+        "v0.10.2",
+        "v0.10.3",
+        "v0.10.4",
+        "v0.10.5",
+        "v0.11.0",
+        "v0.11.1",
+        "v0.12.0",
+        "v0.12.1",
+        "v0.12.2",
+        "v0.12.3",
+        "v0.2.0",
+        "v0.3.0",
+        "v0.4.0",
+        "v0.4.1",
+        "v0.4.2",
+        "v0.5.0",
+        "v0.5.1",
+        "v0.6.0",
+        "v0.7.0",
+        "v0.7.1",
+        "v0.7.2",
+        "v0.8.0",
+        "v0.9.0",
+        "v0.9.1",
+        "v1.0.0",
+        "v1.0.1",
+        "v1.0.2",
+        "v1.1.0",
+        "v1.2.0",
+        "v1.2.1",
+        "v1.2.2",
+        "v1.2.3",
+        "v1.2.4",
+        "v1.3.0",
+        "v1.4.0",
+        "v1.5.0",
+        "v1.5.1",
+        "v1.6.0",
+        "v1.6.1",
+        "v1.6.2",
+        "v1.7.0",
+        "v1.7.1",
+        "v1.7.2",
+        "v1.7.3",
+        "v1.7.4",
+        "v1.7.5",
+        "v1.7.6",
+        "v1.7.7",
+        "v1.7.8",
+        "v1.8.0",
+        "v1.8.1",
+        "v1.8.2",
+        "v1.8.3",
+        "v2.0.0",
+        "v3.0.0",
+        "v3.1.0",
+        "v3.1.1",
+        "v3.1.2",
+        "v3.1.3",
+        "v3.1.4",
+        "v3.10.0",
+        "v3.11.0",
+        "v3.11.1",
+        "v3.12.0",
+        "v3.13.0",
+        "v3.14.0",
+        "v3.15.0",
+        "v3.16.0",
+        "v3.16.1",
+        "v3.16.2",
+        "v3.17.0",
+        "v3.18.0",
+        "v3.18.1",
+        "v3.18.10",
+        "v3.18.11",
+        "v3.18.2",
+        "v3.18.3",
+        "v3.18.4",
+        "v3.18.5",
+        "v3.18.6",
+        "v3.18.7",
+        "v3.18.8",
+        "v3.18.9",
+        "v3.19.0",
+        "v3.19.1",
+        "v3.19.2",
+        "v3.2.0",
+        "v3.2.1",
+        "v3.2.2",
+        "v3.20.0",
+        "v3.20.1",
+        "v3.20.2",
+        "v3.20.3",
+        "v3.20.4",
+        "v3.20.5",
+        "v3.20.6",
+        "v3.20.7",
+        "v3.21.0",
+        "v3.21.1",
+        "v3.21.2",
+        "v3.21.3",
+        "v3.21.4",
+        "v3.21.5",
+        "v3.21.6",
+        "v3.21.7",
+        "v3.21.8",
+        "v3.22.0",
+        "v3.22.1",
+        "v3.23.0",
+        "v3.23.1",
+        "v3.24.0",
+        "v3.24.1",
+        "v3.24.2",
+        "v3.24.3",
+        "v3.24.4",
+        "v3.24.5",
+        "v3.25.0",
+        "v3.3.0",
+        "v3.3.1",
+        "v3.3.2",
+        "v3.3.3",
+        "v3.3.4",
+        "v3.3.5",
+        "v3.4.0",
+        "v3.5.0",
+        "v3.5.1",
+        "v3.5.2",
+        "v3.5.3",
+        "v3.5.4",
+        "v3.5.5",
+        "v3.5.6",
+        "v3.6.0",
+        "v3.6.1",
+        "v3.7.0",
+        "v3.7.1",
+        "v3.7.10",
+        "v3.7.11",
+        "v3.7.12",
+        "v3.7.13",
+        "v3.7.14",
+        "v3.7.2",
+        "v3.7.3",
+        "v3.7.4",
+        "v3.7.5",
+        "v3.7.6",
+        "v3.7.7",
+        "v3.7.8",
+        "v3.7.9",
+        "v3.8.0",
+        "v3.9.0",
+        "v4.0.0",
+        "v4.0.1",
+        "v4.1.0",
+        "v4.1.1",
+        "v4.10.0",
+        "v4.10.1",
+        "v4.10.2",
+        "v4.10.3",
+        "v4.10.4",
+        "v4.10.5",
+        "v4.10.6",
+        "v4.11.0",
+        "v4.11.1",
+        "v4.11.2",
+        "v4.11.3",
+        "v4.11.4",
+        "v4.11.5",
+        "v4.11.6",
+        "v4.12.0",
+        "v4.12.1",
+        "v4.13.0",
+        "v4.13.1",
+        "v4.13.2",
+        "v4.14.0",
+        "v4.15.0",
+        "v4.15.1",
+        "v4.16.0",
+        "v4.16.1",
+        "v4.16.2",
+        "v4.16.3",
+        "v4.16.4",
+        "v4.16.5",
+        "v4.2.0",
+        "v4.2.1",
+        "v4.2.2",
+        "v4.3.0",
+        "v4.3.1",
+        "v4.4.0",
+        "v4.5.0",
+        "v4.6.0",
+        "v4.7.0",
+        "v4.7.1",
+        "v4.7.2",
+        "v4.7.3",
+        "v4.7.4",
+        "v4.8.0",
+        "v4.8.1",
+        "v4.8.2",
+        "v4.8.3",
+        "v4.9.0",
+        "v4.9.1",
+        "v4.9.2",
+        "v5.0.0",
+        "v5.0.1",
+        "v5.0.2",
+        "v5.0.3",
+        "v5.0.4"
+      ],
+      "pulls": {
+        "145": {
+          "sha": "16d4097744a53a9cbd740029baeb9e2bbaf18cfb",
+          "title": "fix: correct types for GetCustomLogoPosition()",
+          "user": "doZennn"
+        },
+        "132": {
+          "sha": "2039b55a54cd2b8800a0ee9677215d39a8440fec",
+          "title": "docs(SteamClient): Update Interfaces JSDocs",
+          "user": "FlashyReese"
+        },
+        "122": {
+          "sha": "6cbceba6e713ecba8c2b116d2106cb4cfa9b3467",
+          "title": "refactor: proper type signatures for patchers",
+          "user": "k0d13"
+        }
+      }
+    },
+    "npm:@decky/ui": [
+      "3.26.0",
+      "3.26.2",
+      "4.0.0",
+      "4.0.1",
+      "4.0.2",
+      "4.0.3",
+      "4.1.0",
+      "4.1.1",
+      "4.10.0",
+      "4.10.1",
+      "4.10.2",
+      "4.10.3",
+      "4.10.4",
+      "4.10.5",
+      "4.10.6",
+      "4.11.0",
+      "4.11.1",
+      "4.11.2",
+      "4.11.3",
+      "4.11.4",
+      "4.11.5",
+      "4.11.6",
+      "4.12.0",
+      "4.12.1",
+      "4.13.0",
+      "4.13.1",
+      "4.13.2",
+      "4.14.0",
+      "4.15.0",
+      "4.15.1",
+      "4.16.0",
+      "4.16.1",
+      "4.16.2",
+      "4.16.3",
+      "4.16.4",
+      "4.16.5",
+      "4.2.0",
+      "4.2.1",
+      "4.2.2",
+      "4.3.0",
+      "4.3.1",
+      "4.4.0",
+      "4.5.0",
+      "4.6.0",
+      "4.7.0",
+      "4.7.1",
+      "4.7.2",
+      "4.7.3",
+      "4.7.4",
+      "4.8.0",
+      "4.8.1",
+      "4.8.2",
+      "4.8.3",
+      "4.9.0",
+      "4.9.1",
+      "4.9.2",
+      "5.0.0",
+      "5.0.1",
+      "5.0.2",
+      "5.0.3",
+      "5.0.4"
+    ],
+    "npm:@decky/api": [
+      "1.0.0",
+      "1.0.1",
+      "1.0.2",
+      "1.0.3",
+      "1.0.4",
+      "1.0.5",
+      "1.0.6",
+      "1.1.0",
+      "1.1.1",
+      "1.1.2",
+      "1.1.3",
+      "1.2.0"
+    ]
+  },
+  "outside": {
+    "Decky Loader release": "v4.0.0",
+    "SteamOS": "3.9.10 (build 20261217.1)",
+    "Plugin list DeckyHub": "ok",
+    "Plugin list Decky Extended": "ok",
+    "Plugin list Decky's store": "ok",
+    "CPython": "3.14.11"
+  }
+}
